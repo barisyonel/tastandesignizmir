@@ -30,10 +30,8 @@ export function HizmetListe() {
       </div>
       <ul>
         {services.map((s) => (
-          <li key={s.id}>
-            <Link href={`/hizmetler#${s.id}`} className={s.id === secili ? "secili" : undefined} onPointerEnter={() => setSecili(s.id)} onFocus={() => setSecili(s.id)}>
-              <strong>{s.title}</strong><span>{s.text}</span><i className="ok" aria-hidden="true" />
-            </Link>
+          <li key={s.id} className={s.id === secili ? "secili" : undefined} onPointerEnter={() => setSecili(s.id)}>
+            <strong><Link href={`/hizmetler#${s.id}`} onFocus={() => setSecili(s.id)}>{s.title}</Link></strong><span>{s.text}</span><i className="ok" aria-hidden="true" />
           </li>
         ))}
       </ul>

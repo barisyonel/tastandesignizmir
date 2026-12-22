@@ -12,7 +12,7 @@ const yazi = Mona_Sans({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variab
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "İzmir İç Mimarlık ve Anahtar Teslim Uygulama | tastandesign", template: "%s | tastandesign" },
+  title: { default: "İzmir İç Mimar ve İç Mimarlık Ofisi | tastandesign", template: "%s | tastandesign" },
   description: ACIKLAMA,
   applicationName: MARKA,
   authors: [{ name: "Büşra Taştan", url: `${SITE}/hakkimizda` }],
@@ -24,10 +24,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/", languages: { "tr-TR": "/" } },
   openGraph: {
     siteName: MARKA, locale: "tr_TR", type: "website", url: "/",
-    title: "İzmir İç Mimarlık ve Anahtar Teslim Uygulama | tastandesign", description: ACIKLAMA,
+    title: "İzmir İç Mimar ve İç Mimarlık Ofisi | tastandesign", description: ACIKLAMA,
     images: [{ url: OG_GORSEL, width: 1200, height: 630, alt: "Güzelbahçe stüdyoda taş duvar ve mermer zeminli yaşam alanı" }],
   },
-  twitter: { card: "summary_large_image", title: "İzmir İç Mimarlık ve Anahtar Teslim Uygulama | tastandesign", description: ACIKLAMA, images: [OG_GORSEL] },
+  twitter: { card: "summary_large_image", title: "İzmir İç Mimar ve İç Mimarlık Ofisi | tastandesign", description: ACIKLAMA, images: [OG_GORSEL] },
   other: {
     "geo.region": "TR-35",
     "geo.placename": "İzmir",

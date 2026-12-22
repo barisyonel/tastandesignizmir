@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { categories, contact, projects } from "@/lib/content";
+import { categories, contact, projects, turKimligi } from "@/lib/content";
 import { hizmetSayfalari } from "@/lib/hizmet-sayfalari";
 
 const duz = [["/iletisim", "İletişim"]] as const;
@@ -57,6 +57,14 @@ export function Ust() {
       </Link>
     );
   };
+  // Proje listesi zaten açıksa sayfa yenilenmez, yalnızca süzgeç değişir.
+  const turSec = (e: React.MouseEvent, kimlik: string) => {
+    kapat();
+    if (yol !== "/projeler" || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    location.hash = kimlik;
+    window.scrollTo(0, 0);
+  };
   const aktif = (h: string) => (yol.startsWith(h) ? ("page" as const) : undefined);
 
   return (
@@ -73,7 +81,7 @@ export function Ust() {
           <div id="panel-projeler" className="menu-panel" hidden={panel !== "projeler"}>
             <div className="mp-giris"><p>İzmir ve çevresinden projeler</p><Link className="bag" href="/projeler" onClick={kapat}>Bütün projeler</Link></div>
             <ul className="mp-liste">
-              {categories.map((c) => <li key={c}><Link href={`/projeler?tur=${encodeURIComponent(c)}`} onClick={kapat}>{c}</Link></li>)}
+              {categories.map((c) => <li key={c}><Link href={`/projeler#${turKimligi[c]}`} onClick={(e) => turSec(e, turKimligi[c])}>{c}</Link></li>)}
             </ul>
             {foto("projeler")}
           </div>

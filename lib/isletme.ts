@@ -15,6 +15,8 @@ export const isletme = {
   bolge: "İzmir",
   ulke: "TR",
   instagram: "https://www.instagram.com/tastandesign/",
+  /** Ofisin Google İşletme Profili. */
+  harita: "https://www.google.com/maps?cid=2491107557229451811",
   logoYol: "/img/td.png",
   // TODO: Facebook, LinkedIn, posta kodu ve çalışma saatleri sitede yayımlanmadı.
   facebook: "",

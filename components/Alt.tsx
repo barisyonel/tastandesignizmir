@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { MarkaDalga } from "@/components/MarkaDalga";
-import { categories, contact } from "@/lib/content";
+import { contact, projects } from "@/lib/content";
 import { hizmetSayfalari } from "@/lib/hizmet-sayfalari";
 
 const harita = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.adres)}`;
+
+/** Vitrinde ve menüde yer almayan bitmiş işler; aynı bağlantı bir sayfada tekrar etmesin diye. */
+const seckin = ["sushi-restorani", "simge-restoran", "tabak-ev-yemekleri", "sefin-evi"].map((s) => projects.find((p) => p.slug === s)!);
 
 export function Alt() {
   return (
@@ -27,8 +30,8 @@ export function Alt() {
             <a href={harita} target="_blank" rel="noopener noreferrer">{contact.adres}</a>
           </address>
         </div>
-        <nav aria-labelledby="alt-h"><h2 id="alt-h">Hizmetler</h2><ul><li><Link href="/hizmetler">Bütün hizmetler</Link></li>{hizmetSayfalari.map((h) => <li key={h.slug}><Link href={`/hizmetler/${h.slug}`}>{h.ad}</Link></li>)}</ul></nav>
-        <nav aria-labelledby="alt-p"><h2 id="alt-p">Projeler</h2><ul>{categories.map((c) => <li key={c}><Link href={`/projeler?tur=${encodeURIComponent(c)}`}>{c}</Link></li>)}</ul></nav>
+        <nav aria-labelledby="alt-h"><h2 id="alt-h">Hizmetler</h2><ul>{hizmetSayfalari.map((h) => <li key={h.slug}><Link href={`/hizmetler/${h.slug}`}>{h.ad}</Link></li>)}</ul></nav>
+        <nav aria-labelledby="alt-p"><h2 id="alt-p">Projeler</h2><ul>{seckin.map((p) => <li key={p.slug}><Link href={`/projeler/${p.slug}`}>{p.name}</Link></li>)}</ul></nav>
         <nav aria-labelledby="alt-s"><h2 id="alt-s">Kurumsal</h2><ul>
           <li><Link href="/hakkimizda">Hakkımızda</Link></li><li><Link href="/blog">Blog</Link></li><li><Link href="/iletisim">İletişim</Link></li>
           <li><a href={contact.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li><li><Link href="/gizlilik">KVKK ve gizlilik</Link></li><li><Link href="/cerezler">Çerezler</Link></li>

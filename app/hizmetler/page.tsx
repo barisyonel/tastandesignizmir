@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { SayfaBas } from "@/components/SayfaBas";
-import { kalemler, services, sorular, steps } from "@/lib/content";
+import { kalemler, olcuVeTakip, services, sorular, steps } from "@/lib/content";
 import { hizmetSayfalari } from "@/lib/hizmet-sayfalari";
 import { hizmetLd, sayfaMeta } from "@/lib/seo";
 
@@ -56,6 +56,11 @@ export default function Hizmetler() {
       <section id="surec" className="surec" aria-labelledby="sr">
         <h2 id="sr">Altı adımda ilerleriz</h2>
         <ol>{steps.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p><p className="surec-not">{s.not}</p></li>)}</ol>
+      </section>
+
+      <section id="olcu" className="surec olcu" aria-labelledby="ot">
+        <h2 id="ot">Ölçü, metrekare ve iş takibi</h2>
+        <ul>{olcuVeTakip.map((o) => <li key={o.title}><h3>{o.title}</h3><div><p>{o.text}</p><p><Link className="bag" href={`/blog/${o.yazi}`}>{o.bag}</Link></p></div></li>)}</ul>
       </section>
 
       <section className="sorular" aria-labelledby="so">

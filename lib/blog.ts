@@ -7,16 +7,153 @@ export type BlogYazisi = {
   bolge: string;
   niyet: string;
   odak: string;
+  /** Yayın tarihi; yazılmamışsa ilk yayın günü. */
+  tarih?: string;
+  /** "## " ara başlık, "- " liste, diğerleri paragraf. */
   metin: string[];
   sorular: BlogSoru[];
 };
 
-const ortakSorular: BlogSoru[] = [
-  { s: "İç mimari proje ne zaman başlamalı?", c: "Tadilat ya da taşınma tarihinizden önce. Planı, bütçeyi ve malzemeyi acele etmeden konuşabileceğimiz bir zaman en iyisi." },
-  { s: "Hangi hizmetleri veriyorsunuz?", c: "İç mimari proje, 3D görselleştirme, teknik çizim, malzeme seçimi, anahtar teslim uygulama ve saha kontrolü. İhtiyacınıza göre birini ya da hepsini alabilirsiniz." },
-];
-
 export const blogYazilari: BlogYazisi[] = [
+  {
+    slug: "izmir-tadilat-metrekare-hesabi",
+    title: "Tadilatta metrekare nasıl hesaplanır? Net, brüt ve duvar alanı",
+    description: "Net ve brüt metrekare neyi anlatır, boya ve seramik hangi alana göre hesaplanır? Tadilat metrajını örnek bir odayla anlatıyorum.",
+    bolge: "İzmir",
+    niyet: "Ölçü ve metraj",
+    odak: "Tadilat metrekare hesabı",
+    tarih: "2026-12-22",
+    metin: [
+      "Tadilatta tek bir metrekare yoktur. Tapudaki brüt alan, içinde yürüdüğünüz net alan ve boyanacak duvar alanı birbirinden farklı sayılardır. Teklif alırken hangisinin konuşulduğunu bilmezseniz iki fiyatı karşılaştıramazsınız.",
+      "## Net alan ve brüt alan",
+      "Planlı Alanlar İmar Yönetmeliği’ne göre net alan, evin içinde duvarların arasında kalan temiz alandır. Balkon, teras ve tesisat bacası bu hesaba girmez. Brüt alan ise evin dış konturunun çevrelediği alandır; duvarların kapladığı yer de içindedir. Genel brüt alanda buna merdiven ve giriş gibi ortak yerlerden düşen pay eklenir.",
+      "İlanda gördüğünüz sayı çoğu zaman brüttür. Ben tasarıma net ölçüyle başlarım, çünkü koltuk da dolap da net alana sığar.",
+      "## Hangi iş hangi alana göre hesaplanır?",
+      "- Zemin kaplaması: odanın net zemin alanı ve kesim payı\n- Boya ve duvar kaplaması: duvar alanı, kapı ve pencere boşlukları düşülerek\n- Süpürgelik ve kartonpiyer: metrekare değil, metre\n- Mutfak dolabı ve tezgâh: çoğunlukla metre, özel üretimde ölçü ve malzeme\n- Kapı, priz, armatür ve vitrifiye: adet",
+      "## Örnek bir oda",
+      "Eni 4, boyu 5 metre, tavanı 2,70 metre olan bir oda düşünün. Zemin 20 m² eder. Duvarların çevresi 18 metredir, tavan yüksekliğiyle çarpınca 48,6 m² çıkar. Bir kapı (0,90 x 2,10) ve bir pencere (1,50 x 1,40) düşülünce boyanacak duvar yaklaşık 44,6 m² kalır. Yani 20 m² odanın duvarı, zemininin iki katından fazladır.",
+      "Seramik ve parkede kesim payı da eklenir. Bu pay genelde yüzde 10 civarındadır; çapraz ya da desenli döşemede artar. Kesin oranı ürüne ve odanın biçimine göre belirleriz.",
+      "## Aynı metrekare neden aynı bütçe değildir?",
+      "İki daire de 100 m² olabilir. Birinde tesisat yenilenir, iki banyo yapılır, mutfağın yeri değişir; diğerinde yalnızca zemin ve boya vardır. Bütçeyi alan kadar ıslak hacim sayısı, tesisatın durumu ve özel üretim mobilya belirler. Bu yüzden sitemde metrekare fiyatı yazmıyorum.",
+      "Bana ilk mesajınızda yaklaşık net alanı ve oda sayısını yazmanız yeter. Kesin metrajı [keşifte aldığım ölçüden](/blog/izmir-kesif-ve-olcu) çıkarırım.",
+    ],
+    sorular: [
+      { s: "Teklif alırken net mi brüt mü metrekare söylemeliyim?", c: "İkisini de biliyorsanız ikisini yazın. Yalnız birini biliyorsanız hangisi olduğunu belirtin; tapu ve ilandaki sayı çoğunlukla brüttür." },
+      { s: "Boya için zemin metrekaresi yeterli mi?", c: "Hayır. Boya duvar ve tavan alanına göre hesaplanır. Duvar alanı, odanın çevresi ile tavan yüksekliğinin çarpımından kapı ve pencereler düşülerek bulunur." },
+      { s: "Balkon metrekareye dahil mi?", c: "Yönetmelikteki net alan tanımına balkon ve teras girmez. Balkonda iş yapılacaksa alanını ayrıca yazarız." },
+    ],
+  },
+  {
+    slug: "izmir-kesif-ve-olcu",
+    title: "Keşifte ölçü nasıl alınır? İç mimar neye bakar, siz ne hazırlarsınız?",
+    description: "Keşifte duvar, tavan, kapı, pencere ve tesisatı ölçerim. Ne hazırlamanız gerektiğini ve sık atlanan ölçüleri anlatıyorum.",
+    bolge: "İzmir",
+    niyet: "Ölçü ve metraj",
+    odak: "Keşif ve ölçü alma",
+    tarih: "2026-12-22",
+    metin: [
+      "Keşif, mekânı yerinde görüp mevcut hâlini ölçüye döktüğüm aşamadır. Buna rölöve de denir. Çizim, malzeme miktarı ve teklif bu ölçüye dayanır; ölçü yanlışsa sonraki her şey yanlış olur.",
+      "## Neleri ölçerim?",
+      "- Duvar uzunlukları ve kalınlıkları\n- Odanın köşegenleri, çünkü duvarlar her zaman dik değildir\n- Tavan yüksekliği, kirişlerin alt kotu ve zemindeki kot farkı\n- Kapı ve pencerelerin eni, boyu, yerden yüksekliği ve açılış yönü\n- Kolon, kiriş ve tesisat bacası\n- Su, gider, doğalgaz, kombi, radyatör, klima, priz ve sigorta panosu yerleri",
+      "Yalnızca zemini ölçmek yetmez. Dolabın tavana dayanıp dayanmayacağını kiriş, tezgâhın nerede biteceğini pencerenin yerden yüksekliği söyler.",
+      "## Ölçü dışında baktıklarım",
+      "Nem izi, çatlak, eğim, gün ışığının yönü ve gürültüye de bakarım. Hangi duvarın taşıyıcı olduğunu gözle kesin söylemem; duvar kalkacaksa statik proje ve gerekirse inşaat mühendisi görüşü gerekir.",
+      "## Siz ne hazırlayın?",
+      "- Varsa kat planı ya da mimari proje\n- Her odadan birkaç fotoğraf\n- Kalacak eşyaların listesi ve ölçüsü\n- Sizi yoran yerlerin kısa bir listesi\n- Bütçe aralığınız ve hedef tarihiniz",
+      "## Kendiniz ön ölçü alacaksanız",
+      "Lazer metre ya da şerit metre yeter. Her duvarı yerden yaklaşık bir metre yukarıda ölçün, süpürgeliğe takılmayın. Kapı ve pencereyi ayrı yazın, tavanı en az iki noktadan ölçün. Bu ölçü ilk konuşma için yeterlidir; üretim ölçüsü değildir.",
+      "Özel üretim mobilya ve tezgâhta son ölçü ayrıca alınır. Sıva, seramik ve şap duvarın yerini birkaç santim oynatır, bu yüzden dolabı ilk günkü ölçüyle ürettirmem.",
+      "Ölçü bitince mevcut planı çizer, yerleşimi onun üzerinde konuşuruz. Sıradaki adımları [proje sürecinde](/blog/izmir-ic-mimari-proje-sureci) anlattım.",
+    ],
+    sorular: [
+      { s: "Rölöve nedir?", c: "Mevcut mekânın ölçülüp olduğu gibi çizilmesidir. Yeni tasarım bu çizimin üzerine kurulur." },
+      { s: "Kat planım var, yine de ölçü almak gerekir mi?", c: "Evet. Yapılan daire ile plan arasında fark olabilir, sonradan yapılan tadilatlar da planda görünmez. Planı başlangıç için kullanır, ölçüyü yerinde doğrularız." },
+      { s: "Dolap için ölçü ne zaman alınır?", c: "Tasarım ilk ölçüyle yapılır. Üretim ölçüsü ise duvar ve zemin kaplaması belli olduktan sonra yeniden alınır." },
+    ],
+  },
+  {
+    slug: "izmir-tadilat-is-takibi",
+    title: "Tadilatta iş takibi nasıl yapılır? İş programı ve saha kontrolü",
+    description: "Tadilatta iş sırasını, saha kontrolünü, değişiklikleri ve teslim listesini nasıl takip ettiğimi aşama aşama anlatıyorum.",
+    bolge: "İzmir",
+    niyet: "Uygulama",
+    odak: "Tadilat iş takibi",
+    tarih: "2026-12-22",
+    metin: [
+      "İş takibi, sahada yapılanın çizimle ve yazılı kapsamla aynı olup olmadığına düzenli bakmaktır. Yalnızca \"usta geldi mi\" diye sormak değildir. Sıra, ölçü, malzeme ve değişiklikler birlikte izlenir.",
+      "## İş sırası",
+      "- Koruma ve söküm\n- Duvar, su, gider ve elektrik altyapısı\n- Sıva, şap ve su yalıtımı\n- Alçıpan ve tavan\n- Seramik ve zemin\n- Boya\n- Dolap, kapı, tezgâh ve vitrifiye montajı\n- Aydınlatma, rötuş ve temizlik",
+      "Sıra mekâna göre değişebilir. Değişmeyen kural şudur: kapanacak iş, üstü kapanmadan kontrol edilir.",
+      "## Hangi aşamada neye bakarım?",
+      "Altyapıda priz, su ve gider noktalarını çizimle karşılaştırırım. Duvar kapanmadan fotoğrafını çekmek çok işe yarar; yıllar sonra raf asarken borunun nerede olduğunu bilirsiniz. Islak hacimde su yalıtımına ve eğime seramikten önce bakılır. Kaplamada derz hizası, köşe birleşimi ve kesim yerleri, montajda kapak ayarı ve ölçü öne çıkar.",
+      "## Program ve malzeme",
+      "İş programı yalnızca gün saymak değildir. Tezgâh, özel mobilya, cam ve aydınlatma sipariş ister. Siparişin ne zaman verileceğini iş sırasıyla birlikte yazarız, yoksa usta hazır olur, malzeme gelmemiş olur.",
+      "## Değişiklik çıkarsa",
+      "Eski bir duvarın arkasından beklenmedik bir şey çıkabilir ya da siz fikir değiştirebilirsiniz. İkisi de olur. Önemli olan, değişikliğin bedelini ve takvime etkisini iş yapılmadan konuşup yazıya dökmektir.",
+      "## Teslim listesi",
+      "- Kapı ve kapaklar rahat açılıyor mu?\n- Prizler, anahtarlar ve ışıklar çalışıyor mu?\n- Musluk ve giderlerde kaçak var mı?\n- Derz, silikon ve boya rötuşu tamam mı?\n- Kapsamda yazan her kalem yapıldı mı?",
+      "Bu listeyle mekânı birlikte gezeriz, eksik kalanı yazıp kapatırız. Anahtar teslimde bu takip bizdedir. Ustanız hazırsa aynı işi [kontrolörlük](/hizmetler#kontrol) olarak yaparım; sahaya hangi aşamalarda geleceğimi başlamadan konuşuruz.",
+    ],
+    sorular: [
+      { s: "Tadilat boyunca her gün başında durmam gerekir mi?", c: "Anahtar teslimde hayır, sahayı biz takip ederiz. Sizden beklediğim, malzeme ve değişiklik kararlarını zamanında vermeniz." },
+      { s: "Kontrolörlük ile anahtar teslim arasındaki fark nedir?", c: "Kontrolörlükte usta sizindir, ben işin projeye uygunluğunu kontrol ederim. Anahtar teslimde satın alma, ustalar ve uygulama da bizdedir." },
+      { s: "Tadilat sırasında fikrimi değiştirebilir miyim?", c: "Evet, ama üretime girmiş ya da üstü kapanmış işte değişiklik pahalıdır. Bedelini ve takvime etkisini önce yazılı konuşuruz." },
+    ],
+  },
+  {
+    slug: "izmir-tadilat-teklifi-karsilastirma",
+    title: "Tadilat teklifi nasıl karşılaştırılır? Kalem kalem kontrol listesi",
+    description: "İki tadilat teklifini toplam fiyata bakarak karşılaştırmayın. Kapsam, metraj, malzeme ve hariç işler için kontrol listem burada.",
+    bolge: "İzmir",
+    niyet: "Bütçe ve teklif",
+    odak: "Tadilat teklifi",
+    tarih: "2026-12-22",
+    metin: [
+      "İki teklifin toplamı aynı olabilir ama içindeki iş aynı olmayabilir. Biri seramiği sağlam zemine döşemeyi, diğeri eski kaplamayı söküp zemini düzeltmeyi yazmıştır. Önce kapsamı eşitleyin, fiyata sonra bakın.",
+      "## Teklifte yazması gerekenler",
+      "- Yapılacak işler oda oda ya da kalem kalem\n- Her kalemin birimi ve miktarı: m², metre ya da adet\n- Malzemenin markası, serisi ya da en azından sınıfı\n- İşçilik ve malzemenin birlikte mi ayrı mı olduğu\n- Söküm, moloz, nakliye ve temizlik\n- KDV’nin dahil olup olmadığı\n- Ödeme planı, başlangıç ve hedef bitiş\n- Hariç tutulan işler",
+      "## En çok atlanan kalemler",
+      "Moloz atımı, zemin düzeltme, elektrik panosu, su yalıtımı, süpürgelik, kapı kesimi, montaj ve son temizlik çoğu zaman sonradan çıkar. Hariç yazıldıysa sorun yok, bilirsiniz. Hiç yazmıyorsa sorun.",
+      "## Metrajı kontrol edin",
+      "Teklifteki duvar alanı ile kendi hesabınız arasında büyük fark varsa nedenini sorun. Kapı ve pencere düşülmemiş olabilir, kesim payı eklenmiş olabilir. Hesabın mantığını [metrekare yazımda](/blog/izmir-tadilat-metrekare-hesabi) örnekle anlattım.",
+      "## Çizim olmadan alınan teklif",
+      "Elinizde çizim yoksa her usta kafasındaki işi fiyatlar. Yerleşim planı, elektrik planı ve malzeme listesi olduğunda herkes aynı işe fiyat verir. İç mimari projenin bütçeye en somut faydası bence budur.",
+      "En düşük rakam yanlış, en yüksek rakam doğru demek değildir. Eksik yazılmış teklif, işin ortasında ek bedel olarak geri gelir. Ben kapsamı keşiften sonra yazarım; içinde ne olduğu kadar ne olmadığı da okunur.",
+    ],
+    sorular: [
+      { s: "Kaç teklif almalıyım?", c: "Sayıdan çok, hepsinin aynı çizim ve aynı malzeme listesi üzerinden verilmesi önemlidir. Kapsamı eşit olmayan beş teklif karşılaştırılamaz." },
+      { s: "Fotoğraftan tadilat teklifi verilir mi?", c: "Fotoğraf ilk konuşma için yeter. Kesin kapsamı ve bedeli keşif ve ölçüden sonra yazarım." },
+      { s: "Beklenmeyen işler için pay ayırmalı mıyım?", c: "Evet. Özellikle eski binada tesisat ve zemin, söküm yapılmadan tam görülmez. Payın büyüklüğünü mekânın durumuna göre keşifte konuşuruz." },
+    ],
+  },
+  {
+    slug: "izmir-tadilat-izni",
+    title: "Ev tadilatı için izin gerekir mi? Hangi iş ruhsata girer?",
+    description: "Boya, zemin ve dolap yenileme ile duvar kaldırma aynı iş değildir. Tadilatta ruhsat, taşıyıcı duvar ve yönetim iznini özetliyorum.",
+    bolge: "İzmir",
+    niyet: "İzin ve ruhsat",
+    odak: "Tadilat izni",
+    tarih: "2026-12-22",
+    metin: [
+      "Kısa cevap: boya, zemin, dolap ve kaplama yenilemek genelde ruhsat istemez. Taşıyıcıya dokunan, alanı ya da kullanım amacını değiştiren iş ister. Ben iç mimarım, hukukçu değilim; burada genel çerçeveyi anlatıyorum, son sözü ilçe belediyeniz söyler.",
+      "## Basit tadilat",
+      "Planlı Alanlar İmar Yönetmeliği basit tamir ve tadili; taşıyıcı sistemi, dış cepheyi, ıslak hacimlerin yerini ve sayısını değiştirmeyen işler olarak tanımlar. Sıva, boya, doğrama, döşeme ve tavan kaplaması ile elektrik ve su tesisatı tamiri bu gruptadır.",
+      "## Esaslı tadilat",
+      "Aynı yönetmelik; taşıyıcıyı etkileyen, bağımsız bölümün alanını, sayısını ya da kullanım amacını veya ruhsat eki projeyi değiştiren işleri esaslı tadilat sayar ve ruhsata bağlar. Evi iş yerine çevirmek, iki daireyi birleştirmek bu tür işlerdir.",
+      "## Arada kalan işler",
+      "Banyonun yerini değiştirmek ya da mutfağı salona taşımak çok istenir. Islak hacmin yeri değiştiği için bunu boya gibi düşünmeyin, belediyeye sormadan başlamayın. Alt komşunun tavanı ve ortak gider de bu kararın parçasıdır.",
+      "## Kolon, kiriş ve ortak alan",
+      "Kolon ve kirişe dokunmayız; geniş açıklık istiyorsanız çözümü yerleşimde ararız. Duvarın taşıyıcı olup olmadığı statik projeden anlaşılır. Taşıyıcılar, ana duvarlar ve ortak tesisat apartmanın ortak yeridir. Kat Mülkiyeti Kanunu, ortak yerlerde onarım ve tesis için kat maliklerinin beşte dördünün yazılı rızasını arar.",
+      "## Başlamadan önce",
+      "- Yönetim planındaki çalışma saatlerini ve asansör kurallarını öğrenin\n- Yönetime ve komşulara haber verin\n- Molozun nasıl atılacağını sorun\n- Duvar ya da ıslak hacim değişiyorsa belediyeye danışın\n- Kiracıysanız mal sahibinden yazılı onay alın",
+      "İş yeri ve klinikte konu daha da ayrıntılıdır; [klinik ve ruhsat projesi yazımda](/blog/izmir-ruhsat-projesi-klinik) ayrıca anlattım.",
+    ],
+    sorular: [
+      { s: "Banyo yenilemek için ruhsat gerekir mi?", c: "Banyo yerinde kalıyor, yalnızca kaplama, vitrifiye ve tesisat yenileniyorsa iş genelde basit tadilata girer. Banyonun yeri ya da sayısı değişiyorsa belediyeye danışın." },
+      { s: "Salon ile mutfak arasındaki duvarı kaldırabilir miyim?", c: "Önce statik ve mimari projeye bakılır. Duvar taşıyıcıysa kaldırmayız. Taşıyıcı değilse de projeye etkisini belediyeye sormadan başlamayız." },
+      { s: "Balkonu odaya katmak basit tadilat mıdır?", c: "Genelde hayır. Dış cepheyi ve evin alanını etkiler. Belediye ve apartman yönetimiyle konuşmadan yapılmamalı." },
+    ],
+  },
   {
     slug: "izmir-ilcelerinde-ic-mimarlik",
     title: "İzmir ilçelerinde iç mimarlık nasıl yürür?",
@@ -26,9 +163,9 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "İzmir iç mimarlık",
     metin: [
       "Ben Büşra Taştan, iç mimarım. Ofisim tastandesign, Bayraklı’da Folkart Towers A Kule’nin 28. katında. Bana hangi ilçeden yazarsanız yazın süreç aynı: önce sizi dinlerim, sonra mekânınıza gelip ölçü alırım. Konsept, 3D görsel ve teknik proje bunu izler; isterseniz uygulamayı da biz yaparız.",
-      "İzmir’in farklı semtlerinde işlerim var. Güzelbahçe’de deniz gören bir stüdyo, Bayraklı’da bir ev, Alsancak’ta Homer Optik, Bornova’da DentaNoya, Üçyol’da 402 Pizza. Gümüldür’deki villa ile Kuşadası’ndaki yazlık henüz 3D çizim aşamasında.",
+      "İzmir’in farklı semtlerinde işlerim var. [Güzelbahçe’de deniz gören bir stüdyo](/projeler/guzelbahce-studyo), Bayraklı’da bir ev, Alsancak’ta [Homer Optik](/projeler/homer-optik), Bornova’da [DentaNoya](/projeler/dentanoya), Üçyol’da [402 Pizza](/projeler/402-pizza). [Gümüldür’deki villa](/projeler/gumuldur-villa) ile [Kuşadası’ndaki yazlık](/projeler/kusadasi-yazlik) henüz 3D çizim aşamasında.",
       "Bana göre ilçeden çok, mekânın nasıl kullanıldığı fark yaratır. Sahildeki yazlıkta nemi, tuzu ve sezonluk kullanımı düşünürüm. Merkezdeki dairede depolama ve gün ışığı, klinikte ise karşılama ve ruhsat projesi öne çıkar.",
-      "İzmir dışında da çalışıyorum. Yalova’daki davet evinin tasarımını da uygulamasını da biz yaptık. Uzaktan projede tasarımı çevrim içi yürütürüz, uygulamayı ayrıca konuşuruz.",
+      "İzmir dışında da çalışıyorum. [Yalova’daki davet evinin](/projeler/betul-organizasyon) tasarımını da uygulamasını da biz yaptık. Uzaktan projede tasarımı çevrim içi yürütürüz, uygulamayı ayrıca konuşuruz.",
       "İlk görüşme için yaklaşık metrekare, birkaç fotoğraf ve varsa kat planı bana yeter. 0506 910 80 93’ten arayabilir ya da WhatsApp’tan yazabilirsiniz.",
     ],
     sorular: [
@@ -48,8 +185,12 @@ export const blogYazilari: BlogYazisi[] = [
       "Bitmiş işlerin fotoğrafını mutlaka isteyin. Çizimin sahada karşılığını bulup bulmadığını en iyi o gösterir. 3D görsel karar vermenizi kolaylaştırır ama tek başına yetmez; elektrik, tavan, mobilya ve kaplama birleşimleri teknik çizimde yazmalı.",
       "Mekânınızı görmeden kesin fiyat söyleyen birine temkinli yaklaşın. Ölçüyü, tesisatı ve korunacak yerleri görmeden konuşulan bütçe çoğu zaman eksik kalır. İlk görüşmede yaklaşık metrekare ve fotoğraf bana yeter, net kapsamı keşiften sonra yazarım.",
       "Uygulamayı kendi ustanız yapacaksa kontrolörlüğü de sorun. Projeyle saha arasındaki farkı iş sürerken görmek, teslimden sonra düzeltmekten ucuzdur. Bir de sizi gerçekten dinleyip dinlemediğine bakın; eviniz mimarınıza değil, size benzemeli.",
+      "Son olarak iş takibini sorun. Sahaya kim gelecek, değişiklik nasıl yazılacak, teslimde eksikler nasıl kapanacak? Bu üç sorunun cevabı net değilse güzel çizim sizi şantiyede yalnız bırakır.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "İç mimar ile dekoratör arasındaki fark nedir?", c: "İç mimar yerleşim, tesisat noktaları, tavan ve özel mobilya gibi teknik kararları çizer. Dekorasyon ise daha çok mobilya, renk ve aksesuar seçimidir." },
+      { s: "İlk görüşmede ne sormalıyım?", c: "Kapsamı, hangi çizimlerin teslim edileceğini, revizyonun nasıl işlediğini ve sahayı kimin takip edeceğini sorun." },
+    ],
   },
   {
     slug: "izmir-ic-mimari-proje-sureci",
@@ -63,8 +204,13 @@ export const blogYazilari: BlogYazisi[] = [
       "Konsept aşamasında rengi, malzemeyi, mobilyayı ve ışığı birlikte seçeriz. Sonra bitmiş hâlini 3D olarak gösteririm; uygulama başlamadan mekânınızı görmüş olursunuz. Hızlı danışmanlıkta bu 3D adımı yoktur.",
       "Teknik projede plan, elektrik, tavan ve mobilya detaylarını çizerim. Uygulamayı bize bıraktıysanız işin projeye uygun ilerlediğini sahada kontrol ederim.",
       "Yalnızca proje istediyseniz çizimleri ve malzeme listesini teslim ederim, uygulamayı kendi ekibinizle yaparsınız. Dilerseniz saha kontrolü için yine yanınızda olurum.",
+      "Teslim aldığınız dosyada ne olduğunu bilin: yerleşim planı, elektrik ve aydınlatma planı, tavan planı, mobilya detayları, malzeme listesi ve kapsamda varsa 3D görseller. Usta bu dosyaya bakarak iş yapar, siz de teklifleri bu dosyayla karşılaştırırsınız.",
+      "Beğenmediğiniz noktayı çizim aşamasında söyleyin. Plandaki bir duvarı kaydırmak kolaydır, örülmüş duvarı kaydırmak değildir.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "İç mimari projede hangi çizimler teslim edilir?", c: "Kapsama göre yerleşim, elektrik, aydınlatma ve tavan planları, mobilya detayları ve malzeme listesi. Hangilerinin olacağını başlamadan yazarız." },
+      { s: "Tasarımda değişiklik isteyebilir miyim?", c: "Evet, bunun yeri konsept ve 3D aşamasıdır. Teknik çizim ve sipariş başladıktan sonra değişiklik hem takvimi hem bedeli etkiler." },
+    ],
   },
   {
     slug: "izmir-anahtar-teslim-tadilat",
@@ -75,11 +221,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Anahtar teslim uygulama",
     metin: [
       "Anahtar teslimde siz şantiyeyle uğraşmazsınız. Projeyi çizer, uygularız ve mekânınızı konuştuğumuz kapsamda bitmiş olarak teslim ederiz.",
-      "402 Pizza’nın Üçyol şubesini böyle yaptık. Konsept, proje, uygulama ve saha kontrolü bizdeydi; şube üç haftada açılışa hazırdı. Ama her mekânın durumu farklı, bu yüzden aynı süreyi herkese söyleyemem.",
+      "[402 Pizza](/projeler/402-pizza)’nın Üçyol şubesini böyle yaptık. Konsept, proje, uygulama ve saha kontrolü bizdeydi; şube üç haftada açılışa hazırdı. Ama her mekânın durumu farklı, bu yüzden aynı süreyi herkese söyleyemem.",
       "Anahtar teslim, mekânı görmeden verilen bir paket fiyat değildir. Söküm, altyapı, kaplama, sabit mobilya ve aydınlatma ayrı kalemlerdir. Hangisinin dahil olduğu yazılı olarak netleşmeden işe başlanmamalı.",
       "Teslimden önce son bir kez her şeye bakarım: kaplama birleşimleri, aydınlatma, sabit mobilya, ıslak hacimler. Eksik varsa siz kullanmaya başlamadan kapatırız. Bir projeyi tüm detaylarıyla teslim etmenin mutluluğu bambaşka.",
+      "Sizden beklediğim az ama önemlidir: malzeme kararlarını zamanında vermek ve değişiklik isteğinizi ustaya değil bana söylemek. Sahada iki ayrı talimat dolaşırsa iş iki kez yapılır.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Anahtar teslimde kararları kim verir?", c: "Siz verirsiniz. Seçenekleri ben hazırlarım, onayınız olmadan malzeme ya da plan değişmez." },
+      { s: "Anahtar teslime mobilya dahil mi?", c: "Kapsama göre değişir. Sabit mobilya, hareketli mobilya ve beyaz eşyayı ayrı ayrı yazar, hangisinin dahil olduğunu baştan netleştiririz." },
+    ],
   },
   {
     slug: "izmir-ev-tadilati-planlama",
@@ -93,8 +243,12 @@ export const blogYazilari: BlogYazisi[] = [
       "Her şeyi yenilemek her ev için doğru başlangıç değildir. Korunacak zemin, doğrama ya da mobilya varsa söküm listesini ona göre yazarım. Mevcut eşyaları koruyup küçük dokunuşlarla büyük fark yaratmak da mümkün.",
       "Plan netleşince malzemeye ve aydınlatmaya geçeriz. Mutfak ve banyo gibi geri dönüşü zor kararları 3D görselde, uygulamadan önce görürsünüz.",
       "İş sırası genelde şöyledir: koruma ve söküm, altyapı, kaplama, sabit mobilya, boya, montaj. Bu sıra bozulursa yeni bitmiş yüzey zarar görür. O yüzden acele ettirilse de sırayı bozmam.",
+      "Evde yaşarken tadilat yapılacaksa bunu ilk gün söyleyin. Odaları sıraya koyar, su ve elektriğin kesileceği günleri önceden konuşuruz. Tek banyolu evde banyo sürerken evde kalmak zordur, planı ona göre yaparız.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Tadilata hangi odadan başlanmalı?", c: "Tesisatı değişecek yerden: mutfak ve banyodan. Toz ve kırım bittikten sonra kuru odalara geçilir." },
+      { s: "Tadilat sürerken evde kalabilir miyim?", c: "Kapsama göre değişir. Boya ve zemin bölüm bölüm yapılabilir; tesisat ve ıslak hacim yenilenirken başka yerde kalmak daha rahattır." },
+    ],
   },
   {
     slug: "izmir-mutfak-yenileme",
@@ -107,9 +261,14 @@ export const blogYazilari: BlogYazisi[] = [
       "Mutfağa kapak renginden başlamam. O mutfakta kim, günün hangi saatinde çalışıyor, önce onu öğrenirim. Tezgâhın uzunluğunu, depolamayı ve cihazların yerini buna göre kurarım.",
       "Evyenin ya da ocağın yeri değişecekse kararı dolaptan önce veririz. Sonradan kaydırmak hem maliyeti hem süreyi büyütür.",
       "Yoğun kullanılan yüzeyde temizlik ve dayanım, ilk günkü görüntüden önemlidir. Açık raf çok güzel durur ama her mutfağa uygun değildir; bunu size açıkça söylerim.",
-      "Bir şefin evinde mutfağı profesyonel ekipmana ve geniş depolamaya göre tasarladık. Estetik kadar kullanım kolaylığı da ön plandaydı; ortaya sade ve zamansız bir mutfak çıktı. Sizin mutfağınız başka olacak, çünkü sizin alışkanlıklarınız başka.",
+      "[Bir şefin evinde](/projeler/sefin-evi) mutfağı profesyonel ekipmana ve geniş depolamaya göre tasarladık. Estetik kadar kullanım kolaylığı da ön plandaydı; ortaya sade ve zamansız bir mutfak çıktı. Sizin mutfağınız başka olacak, çünkü sizin alışkanlıklarınız başka.",
+      "Başlangıç ölçülerim şöyle: tezgâh yüksekliği genelde 85-90 cm, alt dolap derinliği yaklaşık 60 cm, karşılıklı iki tezgâhın arası rahat çalışmak için 100-120 cm. Bunlar kural değil başlangıçtır. Uzun boylu biri yemek yapıyorsa tezgâhı ona göre yükseltirim.",
+      "Üretim ölçüsü seramikten sonra alınır. Duvardaki bir santimlik eğrilik, dolapta gözle görünür bir boşluk demektir.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Mutfak tezgâhı kaç cm yükseklikte olmalı?", c: "Genelde 85-90 cm. En doğrusu, en çok kullanan kişinin boyuna göre belirlemektir." },
+      { s: "Ada mutfak için ne kadar yer gerekir?", c: "Adanın çevresinde yaklaşık 100 cm rahat geçiş ararım. Bu kalmıyorsa ada yerine yarımada ya da uzun tezgâh daha kullanışlıdır." },
+    ],
   },
   {
     slug: "izmir-banyo-tasarimi",
@@ -120,11 +279,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Banyo tasarımı",
     metin: [
       "Banyolar çoğu zaman dardır. Bu yüzden duşu, klozeti ve lavaboyu kapının açılışı ve tesisatla birlikte düşünürüm.",
-      "Bir şefin evinde merdiven boşluğu banyonun içine giriyordu. Bu dezavantajı tasarımın en karakteristik detayına dönüştürdük: duvarı oval yaptık, mermer görünümlü dekoratif boyayla kapladık. Güzelbahçe stüdyoda ise doğal taştan oyulmuş bir lavaboyu koyu dolap ve asma klozetle bir araya getirdik.",
+      "[Bir şefin evinde](/projeler/sefin-evi) merdiven boşluğu banyonun içine giriyordu. Bu dezavantajı tasarımın en karakteristik detayına dönüştürdük: duvarı oval yaptık, mermer görünümlü dekoratif boyayla kapladık. [Güzelbahçe stüdyoda](/projeler/guzelbahce-studyo) ise doğal taştan oyulmuş bir lavaboyu koyu dolap ve asma klozetle bir araya getirdik.",
       "Görünüş kadar görünmeyen de önemlidir. Eğim, gider ve birleşim detayı doğru değilse su yolunu bulur, yeni kaplamayı kısa sürede bozar.",
       "Malzemeden önce havalandırmaya bakarım. Pencere yoksa mekanik havalandırmayı konuşuruz, yoksa nem kalır.",
+      "Küçük banyoda santim konuşuruz. Duş için 90 x 90 cm rahat bir başlangıçtır, klozetin önünde yaklaşık 60 cm boşluk ararım. Kapı içeri açılıyorsa süpürdüğü alanı da çizerim; bazen yalnızca kapının yönünü değiştirmek yer kazandırır.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Duş alanı en az kaç cm olmalı?", c: "Rahat kullanım için 90 x 90 cm iyi bir başlangıçtır. Daha dar yerde kapı, cam ve batarya yerini çok dikkatli çizmek gerekir." },
+      { s: "Banyoda seramikten önce ne kontrol edilir?", c: "Su yalıtımı, gider eğimi ve batarya ile vitrifiye noktalarının yeri. Üstü kapandıktan sonra düzeltmek kırım ister." },
+    ],
   },
   {
     slug: "izmir-salon-dekorasyonu",
@@ -135,11 +298,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Salon tasarımı",
     metin: [
       "Salonda ilk baktığım şey koltuk değil, sizsiniz. Kaç kişi, nasıl oturuyorsunuz, odanın neresinden geçiyorsunuz? Mobilya yolunuzu kesiyorsa sorun dekorasyonda değil, yerleşimdedir.",
-      "Bayraklı’daki evde müşterimiz ne istediğini bilen, kendi tarzı olan biriydi. Zebra desenli halı, zeytin yeşili koltuk ve koyu damarlı masa aynı salonda buluştu. Duvarları ve parkeyi açık bıraktık, pirinç aydınlatmayı tekrar ettik. Güçlü parçalar, zemin sakinse konuşur.",
-      "Güzelbahçe stüdyoda ise başrol denizindi. Manzarayı koruduk, odaları duvar yerine ışığı geçiren bölmelerle ayırdık. Her salon aynı duvar rengini istemez.",
+      "[Bayraklı’daki evde](/projeler/bayrakli-konut) müşterimiz ne istediğini bilen, kendi tarzı olan biriydi. Zebra desenli halı, zeytin yeşili koltuk ve koyu damarlı masa aynı salonda buluştu. Duvarları ve parkeyi açık bıraktık, pirinç aydınlatmayı tekrar ettik. Güçlü parçalar, zemin sakinse konuşur.",
+      "[Güzelbahçe stüdyoda](/projeler/guzelbahce-studyo) ise başrol denizindi. Manzarayı koruduk, odaları duvar yerine ışığı geçiren bölmelerle ayırdık. Her salon aynı duvar rengini istemez.",
       "Işığı tek bir tavan armatürüne bırakmam. Genel ışığı, okuma ışığını ve vurguyu ayrı düşünürüm; salonunuz akşam da güzel olsun isterim.",
+      "Koltuk almadan önce yere bantla ölçüsünü çizin. Koltuk ile sehpa arasında 40-45 cm, geçiş yolunda yaklaşık 80-90 cm bırakın. Yemek masasında kişi başına yaklaşık 60 cm hesap ederim, sandalyenin geri çekileceği yeri de unutmam.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Koltuk ile sehpa arası kaç cm olmalı?", c: "Yaklaşık 40-45 cm. Hem uzanınca yetişirsiniz hem de geçerken dizinizi çarpmazsınız." },
+      { s: "Salonda halı hangi ölçüde olmalı?", c: "Koltukların en azından ön ayakları halının üzerinde dursun isterim. Küçük kalan halı salonu parçalı gösterir." },
+    ],
   },
   {
     slug: "izmir-villa-ic-mimarlik",
@@ -150,11 +317,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Villa iç mimarlığı",
     metin: [
       "Villada kararlar tek kata sığmaz. Merdiveni, ıslak hacimlerin katlara dağılımını ve bahçeyle salonun ilişkisini en başta konuşurum.",
-      "Gümüldür’deki iki katlı ev için farklı malzeme alternatifleri hazırladık. Her alternatif aynı yaşam kurgusuna başka bir karakter kazandırdı ve ev sahibi hepsini yan yana gördü. Bu iş henüz çizim aşamasında, o yüzden görsellerini 3D çizim olarak paylaşıyorum.",
+      "[Gümüldür’deki iki katlı ev](/projeler/gumuldur-villa) için farklı malzeme alternatifleri hazırladık. Her alternatif aynı yaşam kurgusuna başka bir karakter kazandırdı ve ev sahibi hepsini yan yana gördü. Bu iş henüz çizim aşamasında, o yüzden görsellerini 3D çizim olarak paylaşıyorum.",
       "Uygulamayı da biz yapacaksak katlar arasındaki iş sırasını ayrıca planlarım. Bir katın ıslak hacmi bitmeden diğerinin sabit mobilyasına geçmek işi uzatır.",
       "Villada keşif daireden uzun sürer. Ölçü almadan, yalnızca kat planına bakarak kesin metraj yazmam.",
+      "Villada her katı ayrı ölçer, merdiven boşluğunu ve kat yüksekliklerini üst üste kontrol ederim. Tesisat bacası bir katta kaymışsa planı ona göre kurarım. Bahçe ile salon arasındaki kot farkı da kapı eşiğini ve zemin kaplamasını belirler.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Villada ölçü almak neden daha uzun sürer?", c: "Kat sayısı, merdiven, dış mekân ve kot farkı olduğu için. Her kat ayrı ölçülür, sonra birbiriyle karşılaştırılır." },
+      { s: "Villada iç mimar ne zaman devreye girmeli?", c: "Yeni yapılıyorsa duvar ve tesisat bitmeden. Priz, su ve aydınlatma noktaları yerleşime göre konur, sonradan kırım gerekmez." },
+    ],
   },
   {
     slug: "izmir-yazlik-dekorasyonu",
@@ -165,11 +336,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Yazlık tasarımı",
     metin: [
       "Yazlık çoğu zaman yılın bir bölümünde kullanılır, sonra aylarca kapalı kalır. Kumaşı, ahşabı ve metali neme ve bu bekleyişe göre seçerim.",
-      "Kuşadası’ndaki yazlık çalışmamız ilhamını denizin mavisinden aldı. Duvar resmini ve tabloları aynı maviden seçtik, gerisini kum rengine bıraktık. Ferahlığı, doğal ışığı ve sakin yaşam hissini öne çıkardık. Bu iş 3D konsept aşamasında.",
+      "[Kuşadası’ndaki yazlık](/projeler/kusadasi-yazlik) çalışmamız ilhamını denizin mavisinden aldı. Duvar resmini ve tabloları aynı maviden seçtik, gerisini kum rengine bıraktık. Ferahlığı, doğal ışığı ve sakin yaşam hissini öne çıkardık. Bu iş 3D konsept aşamasında.",
       "Denize yakın bir evde açık pencere ve tuz, yüzeyleri daha hızlı yorar. Temizliği kolay, gerektiğinde yenilenebilen malzemeler sizi uzun vadede rahat ettirir.",
       "Yazlığınızı sezona yetiştirmek istiyorsanız erken konuşalım. Teslim tarihi sabitse keşif ve malzeme kararı iş takviminden önce bitmeli.",
+      "Evi görmeye geldiğimde duvarların alt kısmına, pencere kenarlarına ve kapalı kalan dolapların içine bakarım; nem kendini ilk orada gösterir. Kaynağı çözülmeden yapılan boya bir sezon dayanır.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Yazlıkta hangi malzemeler rahat eder?", c: "Neme dayanıklı, silinebilen ve yedeği bulunabilen malzemeler. Denize çok yakın evde metal aksesuarın kaplamasına ayrıca bakarım." },
+      { s: "Yazlık tadilatı ne zaman yapılmalı?", c: "Sezon bitince konuşmaya başlamak en rahatıdır. Keşif, çizim ve sipariş kışa yayılır, sezona yetiştirme telaşı kalmaz." },
+    ],
   },
   {
     slug: "izmir-ofis-tasarimi",
@@ -180,11 +355,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Ofis tasarımı",
     metin: [
       "Bir ofiste misafirinizin ilk gördüğü yer karşılamadır, ekibinizin günü ise çalışma alanında geçer. İkisini aynı mobilya diliyle tasarlarım ama işlevlerini karıştırmam.",
-      "Store Yatırım için bahçe içinde, ahşap kaplı bir ofis tasarladık. Dışarıdaki ahşabı karşılama bankosuna taşıdık, toplantı masasını bahçeye çevirdik. Bu proje çizim aşamasında, görselleri 3D.",
+      "[Store Yatırım](/projeler/store-yatirim) için bahçe içinde, ahşap kaplı bir ofis tasarladık. Dışarıdaki ahşabı karşılama bankosuna taşıdık, toplantı masasını bahçeye çevirdik. Bu proje çizim aşamasında, görselleri 3D.",
       "Toplantı odasında masadan önce sesi ve gün ışığını düşünürüm. Cam bölme ışığı taşır, mahremiyet istiyorsanız onu ayrıca çözeriz.",
       "Kabloyu, prizi ve aydınlatmayı teknik projede çizerim. Sonradan akla gelirse yeni bitmiş duvarı delmek gerekir.",
+      "Masa için 140 x 70 cm rahat bir başlangıç ölçüsüdür. Ana geçişte yaklaşık 120 cm, masaların arkasında sandalyenin çekilip birinin geçebileceği kadar yer ararım. Kişi sayısını bu ölçüler belirler, metrekareyi kişiye bölmek değil.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Ofiste kişi başı kaç metrekare gerekir?", c: "Tek bir sayı doğru olmaz. Toplantı, arşiv ve misafir alanı ihtiyacı değiştirir. Önce yerleşimi çizer, sığan kişi sayısını ondan sonra söylerim." },
+      { s: "Kiralık ofiste tadilat yapılır mı?", c: "Evet, ama mal sahibinin onayıyla. Kiralık yerde sökülüp taşınabilen mobilya ve bölmeleri öne alırım." },
+    ],
   },
   {
     slug: "izmir-restoran-tasarimi",
@@ -195,11 +374,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Restoran tasarımı",
     metin: [
       "Bazı markalar yalnızca lezzetiyle değil, hissettirdiği atmosferle de akıllarda yer eder. Ama atmosferden önce akış gelir: misafirin yolu ile servisin yolu çakışırsa salon sıkışır. Masa düzenini, mutfak çıkışını ve kasayı birlikte çizerim.",
-      "402 Pizza’da markanın enerjisini tek bir harekete indirdik: duvarı kesen kırmızı bir dilim ve kenarından sızan ışık. Simge Restoran’da ise mekânın ruhunu bozmak istemedik. Taş duvarı koruduk, karşısına koyu lambri ve ışıklı raflar getirdik.",
-      "Pop’n Sushi’de endüstriyel detayları, sıcak ahşabı ve Japon kültüründen ilham alan dokunuşları bir araya getirdik. Açık mutfağı merkeze aldık. Mutfağınız görünüyorsa temizlik ve ışık da tasarımın parçasıdır.",
+      "[402 Pizza](/projeler/402-pizza)’da markanın enerjisini tek bir harekete indirdik: duvarı kesen kırmızı bir dilim ve kenarından sızan ışık. [Simge Restoran](/projeler/simge-restoran)’da ise mekânın ruhunu bozmak istemedik. Taş duvarı koruduk, karşısına koyu lambri ve ışıklı raflar getirdik.",
+      "[Pop’n Sushi](/projeler/sushi-restorani)’de endüstriyel detayları, sıcak ahşabı ve Japon kültüründen ilham alan dokunuşları bir araya getirdik. Açık mutfağı merkeze aldık. Mutfağınız görünüyorsa temizlik ve ışık da tasarımın parçasıdır.",
       "Açılış tarihiniz belliyse uygulama sırasını ona göre kurarım. Mobilya gelmeden zemin ve elektrik bitmiş olmalı.",
+      "Masa sayısını metrekareye bölerek bulmam. Kişi başına yaklaşık 60 cm masa kenarı, servisin geçtiği yolda 90-120 cm ararım. Sandalyeler çekiliyken de garson geçebiliyor mu, ona bakarım.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Restoranda masalar arası ne kadar boşluk olmalı?", c: "Servis yolunda sandalyeler doluyken 90-120 cm ararım. İşletmenin servis biçimi ve engelli erişimi bu ölçüyü artırabilir." },
+      { s: "Restoran için kaç metrekare gerekir?", c: "Menüye, servise ve mutfağa göre değişir. Mekânı tutmadan önce planını gösterirseniz kaç kişilik olacağını birlikte görebiliriz." },
+    ],
   },
   {
     slug: "izmir-magaza-tasarimi",
@@ -210,11 +393,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Mağaza tasarımı",
     metin: [
       "Bir mağazaya kapıdan baktığınızda neyin nerede olduğunu anlamalısınız. Vitrin sizi içeri çağırır, raf size yolu gösterir.",
-      "Alsancak’taki Homer Optik’te Antik Yunan esintisini yalın mobilya çizgileriyle buluşturduk. Patlatma taş, organik nişler ve sıcak ahşap yan yana geldi. Gözlükler nişlerde birer buluntu gibi duruyor. Tasarımını da uygulamasını da biz yaptık.",
-      "Eczane tasarımımız ise 3D aşamasında. Bol raf, net düzen ve ferah bir eczane istedik. Kategoriler girişten okunuyor, slot raflar ürüne göre yeniden ayarlanabiliyor.",
+      "Alsancak’taki [Homer Optik](/projeler/homer-optik)’te Antik Yunan esintisini yalın mobilya çizgileriyle buluşturduk. Patlatma taş, organik nişler ve sıcak ahşap yan yana geldi. Gözlükler nişlerde birer buluntu gibi duruyor. Tasarımını da uygulamasını da biz yaptık.",
+      "[Eczane tasarımımız](/projeler/eczane) ise 3D aşamasında. Bol raf, net düzen ve ferah bir eczane istedik. Kategoriler girişten okunuyor, slot raflar ürüne göre yeniden ayarlanabiliyor.",
       "Işık ürünü göstermeli, renklerini soldurmamalı. Vitrin ışığı gün içinde değişir; akşam nasıl göründüğüne ayrıca bakarım.",
+      "Ana yürüyüş yolunda 120 cm civarı, raf aralarında en az 90 cm ararım. En çok bakılmasını istediğiniz ürün göz hizasında, yerden yaklaşık 120-160 cm arasında durmalı. Bebek arabası ve tekerlekli sandalye de o yoldan geçebilmeli.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Mağazada raf arası kaç cm olmalı?", c: "Raf arasında en az 90 cm, ana yolda 120 cm civarı rahat bir başlangıçtır. Yoğun mağazada daha geniş tutarım." },
+      { s: "Mağaza tadilatında satış durur mu?", c: "Kapsama bağlı. Bazı işleri bölüm bölüm ya da kapalı saatlerde yapmak mümkün olabilir; bunu keşiften sonra iş programında konuşuruz." },
+    ],
   },
   {
     slug: "izmir-klinik-tasarimi",
@@ -225,11 +412,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Klinik tasarımı",
     metin: [
       "Kimse klinikte beklemeyi sevmez. İnsan gerilir. Bu yüzden karşılamayı, oturmayı ve geçişi sakin tutarım.",
-      "Bornova’daki DentaNoya diş polikliniğinde yuvarlak hatlı koltuklar, gizli ışık ve cam bölmeler kullandık. Hastaneden çok lobiye benzesin istedik. Tasarımın yanında ruhsat projesini ve danışmanlığı da üstlendik.",
+      "Bornova’daki [DentaNoya](/projeler/dentanoya) diş polikliniğinde yuvarlak hatlı koltuklar, gizli ışık ve cam bölmeler kullandık. Hastaneden çok lobiye benzesin istedik. Tasarımın yanında ruhsat projesini ve danışmanlığı da üstlendik.",
       "Klinikte güzel görünmek yetmez. Tek bir plan üzerinden farklı alternatifler çalışırken her seçenekte hijyeni, işlevselliği ve mekânın nasıl algılandığını gözettik.",
       "Temizlenebilir yüzey, net yönlendirme ve rahat bir bekleme mesafesi benim için dekoratif ışıktan önce gelir.",
+      "Klinikte ölçüyü cihazdan başlatırım. Ünit, röntgen ve sterilizasyon cihazlarının ölçüsü, su, elektrik ve havalandırma ihtiyacı belli olmadan oda çizilmez. Tekerlekli sandalyenin dönebilmesi için yaklaşık 150 cm çaplı boş bir alan gerekir; koridor ve kapıları buna göre düşünürüm.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Klinik için yer tutmadan önce size danışabilir miyim?", c: "Evet, en doğru zaman odur. Planı, ıslak hacimleri ve girişi birlikte değerlendiririz. Ruhsata uygunluğu ise ilgili kurumdan teyit etmeniz gerekir." },
+      { s: "Cihaz bilgisi ne zaman gerekir?", c: "Yerleşim planından önce. Cihazın ölçüsü ve tesisat ihtiyacı odanın boyunu ve duvarların yerini belirler." },
+    ],
   },
   {
     slug: "izmir-ruhsat-projesi-klinik",
@@ -240,11 +431,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Klinik ruhsat projesi",
     metin: [
       "Klinik açacaklara ilk anlattığım şeylerden biri şu: iç mimari çizim, ruhsat projesinin yerine geçmez. Ruhsat projesi, mekânın o kullanıma uygunluğunu gösteren teknik belgedir.",
-      "DentaNoya’da iç mimari tasarımı, ruhsat projesini ve danışmanlığı birlikte üstlendik. Her kliniğin ihtiyacı aynı değildir, sizinkini ilk görüşmede ayırırız.",
+      "[DentaNoya](/projeler/dentanoya)’da iç mimari tasarımı, ruhsat projesini ve danışmanlığı birlikte üstlendik. Her kliniğin ihtiyacı aynı değildir, sizinkini ilk görüşmede ayırırız.",
       "Onaylı proje ile sahadaki ölçü birbirini tutmadan uygulamaya başlanmamalı. Sonradan yeri değişen bir bölme hem işi hem belgeyi etkiler.",
       "Burada genel bilgi veriyorum. Güncel başvuru şartlarını ilgili kurumdan mutlaka kontrol edin. Süre ya da sonuç için söz vermem, çünkü o karar kuruma ait.",
+      "Çizime başlamadan iki listeyi ayırırım: mevzuatın istedikleri ve sizin istedikleriniz. Oda ölçüsü, kapı genişliği, lavabo ve ıslak hacim sayısı ilk listeden gelir ve kurum onayına bağlıdır. Renk, banko ve oturma ikinci listededir. Sıra bu olursa beğendiğiniz tasarım onayda bozulmaz.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Ruhsat projesi ile iç mimari proje aynı kişi tarafından mı hazırlanır?", c: "İkisini birlikte yürütebiliriz, ama bazı belgelerde ilgili meslek mensubunun imzası gerekir. Hangi belgenin kimden isteneceğini kurumdan teyit ederiz." },
+      { s: "Ruhsat çıkmadan tadilata başlanır mı?", c: "Onay gerektiren bir iş varsa hayır. Onaydan sonra değişen bir bölme hem işi hem belgeyi yeniden yaptırır." },
+    ],
   },
   {
     slug: "izmir-3d-ic-mimari-gorsellestirme",
@@ -255,11 +450,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "3D görselleştirme",
     metin: [
       "Karar vermeden önce mekânınızı görün isterim. 3D görselleştirmeyi bunun için yaparım. Malzemeyi, ışığı ve mobilyanın oranını ekranda konuşur, içinize sinmeyeni şantiyede değil orada eleriz.",
-      "Yalova davet evinde önce çizimi hazırladık, sonra salonu yaptık. İkisini sitede yan yana paylaşıyorum, çünkü çizdiğimizin gerçekten çıktığını görün istiyorum.",
-      "Henüz çizim aşamasındaki işlerimi bitmiş gibi göstermem. Store Yatırım ofisi, eczane, Gümüldür villa ve Kuşadası yazlık bu grupta; görsellerinde çizim olduğu yazar.",
+      "[Yalova davet evinde](/projeler/betul-organizasyon) önce çizimi hazırladık, sonra salonu yaptık. İkisini sitede yan yana paylaşıyorum, çünkü çizdiğimizin gerçekten çıktığını görün istiyorum.",
+      "Henüz çizim aşamasındaki işlerimi bitmiş gibi göstermem. [Store Yatırım](/projeler/store-yatirim) ofisi, eczane, Gümüldür villa ve Kuşadası yazlık bu grupta; görsellerinde çizim olduğu yazar.",
       "Görsel tek başına ustaya yetmez, uygulama için teknik çizim gerekir. Hızlı danışmanlık hizmetimde 3D yoktur, bunu da baştan söylerim.",
+      "Görselin doğru olması ölçüye bağlıdır. Tavan yüksekliği yanlış girildiyse salon olduğundan ferah görünür. Bu yüzden 3D’ye, yerinde alınan ölçü ve onaylanmış yerleşimle başlarım. Uzaktan projede ölçüyü sizden isterim ve çizmeden önce birlikte kontrol ederiz.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "3D görsel için ne göndermeliyim?", c: "Ölçülü plan, odaların fotoğrafları, kalacak eşyalar ve beğendiğiniz birkaç örnek yeter." },
+      { s: "Görseldeki renk gerçekte aynı çıkar mı?", c: "Ekran ve ışık rengi değiştirir. Son kararı görselden değil, malzemenin numunesine kendi ışığınızda bakarak verelim." },
+    ],
   },
   {
     slug: "izmir-kucuk-ev-dekorasyonu",
@@ -272,9 +471,13 @@ export const blogYazilari: BlogYazisi[] = [
       "Küçük evde önce kullanılmayan köşeleri ararım. Yüksek dolap, yatak altı, niş; hepsi metrekare eklemeden size yer açar.",
       "Yolunuzu kesen büyük mobilya odayı daha da küçültür. Koltuk sayısını misafir gelir diye değil, gerçekten nasıl yaşadığınıza göre seçelim.",
       "\"Açık renk büyütür\" sözü her evde tutmaz. Işığın yönü ve tavanın yüksekliği daha belirleyicidir.",
-      "Güzelbahçe stüdyo bir çatı katıydı ve tavanı eğimliydi. Bunu kusur saymadık, yerleşimi deniz manzarasını bölmeyecek biçimde kurduk. Küçük mekânda ölçü, katalogdaki fotoğraftan önce gelir.",
+      "[Güzelbahçe stüdyo](/projeler/guzelbahce-studyo) bir çatı katıydı ve tavanı eğimliydi. Bunu kusur saymadık, yerleşimi deniz manzarasını bölmeyecek biçimde kurduk. Küçük mekânda ölçü, katalogdaki fotoğraftan önce gelir.",
+      "Küçük evde brüt metrekareye değil, duvardan duvara net ölçüye bakın. 50 m² yazan bir dairede kullandığınız alan daha azdır. Eşya almadan önce geçişleri çizin: yaklaşık 80 cm’nin altına düşen yol her gün rahatsız eder.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Küçük salona L koltuk olur mu?", c: "Geçişi kapatmıyorsa olur. Kapı, balkon ve mutfak yolunu çizer, kalan yere bakarız; bazen iki küçük koltuk daha çok yer bırakır." },
+      { s: "Küçük evde depolama nereden kazanılır?", c: "Tavana kadar çıkan dolap, yatak altı, niş ve kapı üstünden. Derinliği az ama boyu yüksek dolap odayı daraltmadan çok yer açar." },
+    ],
   },
   {
     slug: "izmir-surdurulebilir-ic-mimarlik",
@@ -285,11 +488,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Sürdürülebilir tasarım",
     metin: [
       "Bana göre en pahalı tadilat, ikinci kez yapılan tadilattır. Bu yüzden malzeme seçerken trende değil, nasıl kullanacağınıza ve bakımına bakarım.",
-      "Kurtarılabilecek bir zemin, taş ya da doğrama varsa sökmeden önce bir daha düşünürüm. Simge Restoran’da mevcut taş duvarı koruduk, mekânın karakteri de onunla kaldı.",
+      "Kurtarılabilecek bir zemin, taş ya da doğrama varsa sökmeden önce bir daha düşünürüm. [Simge Restoran](/projeler/simge-restoran)’da mevcut taş duvarı koruduk, mekânın karakteri de onunla kaldı.",
       "Yoğun kullanılan yerde dayanıklı malzeme daha az atık çıkarır. Bana göre zamansız tasarım, sürdürülebilirliğin en sade hâlidir.",
       "\"Sürdürülebilir\" demek belge ister. Sertifikam ya da ölçülmüş bir karbon değerim yok, o yüzden öyle bir iddiada bulunmuyorum. Söz verebileceğim şey, uzun yıllar kullanılacak kararlar için çalışmak.",
+      "Doğru metraj da israfı azaltır. Fazla alınan seramik depoda kalır, eksik alınan ise farklı partiden gelir ve renk tutmaz. Ölçüyü dikkatli alır, onarım için bir miktar yedek ayırmanızı öneririm.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Eski mobilyam yeni tasarımda kullanılabilir mi?", c: "Sağlamsa evet. Ölçüsünü alır, plana baştan yerleştiririm. Döşeme ya da boya yenilemek çoğu zaman yeterli olur." },
+      { s: "Yedek malzeme saklamalı mıyım?", c: "Seramik ve parke için evet. Yıllar sonra aynı ürünü ve tonu bulmak zordur." },
+    ],
   },
   {
     slug: "izmir-ev-aydinlatma-plani",
@@ -300,11 +507,15 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Aydınlatma tasarımı",
     metin: [
       "Tek bir tavan ışığı, en güzel evi bile akşam kullanılmaz hâle getirir. Genel ışığı, tezgâh ya da masa ışığını ve vurguyu ayrı anahtarlara bağlamayı severim.",
-      "Işığın saklı olanını severim. Güzelbahçe stüdyoda koyu taş yüzeyi arkadan aydınlattık; akşam olunca mekânın ana ışığına dönüşüyor ve ortada armatür görünmüyor.",
-      "Bayraklı’daki evde pirinç aydınlatmayı tekrar ederek güçlü mobilyaları aynı dilde topladık.",
+      "Işığın saklı olanını severim. [Güzelbahçe stüdyoda](/projeler/guzelbahce-studyo) koyu taş yüzeyi arkadan aydınlattık; akşam olunca mekânın ana ışığına dönüşüyor ve ortada armatür görünmüyor.",
+      "[Bayraklı’daki evde](/projeler/bayrakli-konut) pirinç aydınlatmayı tekrar ederek güçlü mobilyaları aynı dilde topladık.",
       "Anahtar ve priz yerlerini boyadan önce belirleriz. Sonradan eklenen hat, bitmiş duvarı bozar.",
+      "Yükseklikleri de çizime yazarım. Yemek masasının üstündeki sarkıt için tabladan yaklaşık 70-80 cm yukarısı iyi bir başlangıçtır. Yatak başı priz ve anahtarını yatağın ölçüsü belli olunca koyarım, yoksa komodinin arkasında kalır.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Sarkıt lamba masadan kaç cm yukarıda olmalı?", c: "Yaklaşık 70-80 cm. Karşınızdakinin yüzünü kapatmamalı, gözünüzü de almamalı." },
+      { s: "Aydınlatma planı ne zaman hazırlanır?", c: "Mobilya yerleşimi belli olduktan sonra, elektrik tesisatı başlamadan önce." },
+    ],
   },
   {
     slug: "izmir-tadilat-butcesi",
@@ -318,8 +529,12 @@ export const blogYazilari: BlogYazisi[] = [
       "Sitemde metrekare fiyatı bulamazsınız. Mekânınızı görmeden vereceğim rakam eksik olur, sizi de yanıltır.",
       "Önceliği en çok kullandığınız ve geri dönüşü zor işlere veririm. Altyapı bitmeden dekoratif parçaya geçmeyiz.",
       "Bütçe zorluyorsa alternatif malzemeleri uygulama başlamadan yan yana koyarım. Kararı baştan vermek, işin ortasında taviz vermekten iyidir.",
+      "Bütçeyi üç satıra ayırın: yapılması şart olanlar, istedikleriniz ve beklenmeyen işler için pay. Metrekare toplamı belirler ama tek başına değil. Islak hacim sayısı, tesisatın yaşı ve özel üretim mobilya aynı büyüklükteki iki evin bütçesini çok farklı yapar.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Tadilat bütçesini en çok ne artırır?", c: "Tesisat yenileme, ıslak hacim, özel üretim mobilya ve sonradan yapılan değişiklikler. Son kalemi iyi bir çizimle azaltabilirsiniz." },
+      { s: "Tadilatı aşama aşama yapabilir miyim?", c: "Evet. Önce bütün planı çizer, altyapıyı bir kerede bitiririz; mobilya ve dekorasyon sonraya kalabilir." },
+    ],
   },
   {
     slug: "izmir-tarihi-ev-yenileme",
@@ -333,8 +548,12 @@ export const blogYazilari: BlogYazisi[] = [
       "Konak ve çevresindeki eski dairelerde tavan, doğrama ya da taş izi korunabilir. Burada belirli bir yapıyı değil, genel yaklaşımımı anlatıyorum: mekânın ruhunu bozmadan bugüne taşımak.",
       "Tesisat yenilenecekse kaplamayı sonra konuşuruz. Eski duvarı delmeden önce hattın nereden geçeceğini bilmek gerekir.",
       "Neyin korunacağı yapıya göre değişir. Gerekli izinleri ve uzman görüşünü tasarımdan ayrı olarak kontrol etmenizi isterim.",
+      "Eski evde duvarlar dik, tavan düz olmayabilir. Her odayı köşegeniyle ölçer, tavan yüksekliğini birkaç noktadan alırım. Mobilyayı buna göre çizer, duvara tam dayanan parçalarda pay bırakırım. Yapı tescilliyse izin süreci başkadır; tasarımdan önce koruma kurulu ve belediyeyle konuşulmalıdır.",
     ],
-    sorular: ortakSorular,
+    sorular: [
+      { s: "Evimin tescilli olup olmadığını nasıl öğrenirim?", c: "Tapu kaydına bakın ve ilçe belediyesine sorun. Tescilli yapıda boya dahil birçok iş izin gerektirebilir." },
+      { s: "Eski ahşap doğrama korunabilir mi?", c: "Çürüme yoksa çoğu zaman evet. Onarımı yenisiyle karşılaştırır, ısı ve ses ihtiyacınıza göre birlikte karar veririz." },
+    ],
   },
   {
     slug: "izmir-is-yeri-tasarimi-nereden-baslar",
@@ -346,7 +565,7 @@ export const blogYazilari: BlogYazisi[] = [
     metin: [
       "Bir iş yerini evden ayıran şey yalnızca tabelası değildir. Müşteriniz kapıdan girince nereye bakacak, ekibiniz nerede çalışacak, ürününüz nerede görünecek, gün sonunda temizlik nasıl yapılacak? Bunların hepsi aynı planın parçası. Bu yüzden iş yeri tasarımına renk kartelasından değil, işin akışından başlarım.",
       "İlk toplantıda ne iş yaptığınız kadar, gün içinde mekânda kaç kişi olduğunu da sorarım. Restoranda servis ve misafir akışı, mağazada vitrin ve kasa, klinikte kayıt ve bekleme, ofiste odaklanma ve toplantı öne çıkar. Tek bir açık plan her işletmeye iyi gelmez.",
-      "402 Pizza’nın Üçyol şubesinde konseptten uygulamaya kadar her adımı biz yürüttük. Duvarı kesen kırmızı hareket markanın dilini taşırken, açılış için uygulama sırasını da netleştirdik. Şube üç haftada açılışa hazırdı; ama bu süreyi başka bir mekâna baştan söz veremem.",
+      "[402 Pizza](/projeler/402-pizza)’nın Üçyol şubesinde konseptten uygulamaya kadar her adımı biz yürüttük. Duvarı kesen kırmızı hareket markanın dilini taşırken, açılış için uygulama sırasını da netleştirdik. Şube üç haftada açılışa hazırdı; ama bu süreyi başka bir mekâna baştan söz veremem.",
       "Ticari projede en erken altyapı kararlarını isterim. Elektrik yükü, data, havalandırma, su ve gider, aydınlatma; hepsi sabit mobilya gelmeden çözülmeli. Sonradan eklenen her hat, bitmiş yüzeye yeniden girmek demektir.",
       "3D görsel size karar verdirir, ustaya ise teknik çizim yol gösterir. Tavan planı, elektrik planı, malzeme tarifi ve özel üretim mobilya ölçüsü yazılı değilse aynı fikir sahada farklı yorumlanır.",
       "İlk görüşmeye mekânın fotoğrafları, yaklaşık metrekaresi, açılış hedefiniz ve nasıl çalıştığınızla gelin, bana yeter. Tasarım, çizim, danışmanlık, uygulama ve kontrolörlükten hangisine ihtiyacınız varsa oradan başlarız.",
@@ -365,7 +584,7 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "İzmir ofis tasarımı",
     metin: [
       "Metrekareyi masalara bölmek hızlı görünür ama çoğu zaman en pahalı hatadır. Telefonda konuşan ekiple, odaklanması gereken ekiple ve misafir ağırlayan ekiple aynı ses ortamını paylaşamazsınız. Ben yerleşim planına organizasyon şemanızdan çok, çalışma alışkanlıklarınıza bakarak başlarım.",
-      "Karşılama alanı bir bekleme koltuğundan ibaret değildir; misafiriniz markanızı ilk orada tanır. Store Yatırım ofisi için hazırladığımız 3D çalışmada ahşabı karşılama bankosundan toplantı alanına taşıdık, toplantı masasını bahçeye baktırdık. Bu proje çizim aşamasında.",
+      "Karşılama alanı bir bekleme koltuğundan ibaret değildir; misafiriniz markanızı ilk orada tanır. [Store Yatırım](/projeler/store-yatirim) ofisi için hazırladığımız 3D çalışmada ahşabı karşılama bankosundan toplantı alanına taşıdık, toplantı masasını bahçeye baktırdık. Bu proje çizim aşamasında.",
       "Açık ofiste herkese aynı masayı vermek yerine işe göre alan ayırmayı severim. Kısa görüşmeler için ayakta bir buluşma noktası, uzun toplantılar için kapalı bir oda, odaklanmak için daha sakin bir köşe. Bunu mekânı bölmeden de yapabiliriz.",
       "Elektrik ve data, tasarımın görünmeyen tarafıdır. Kaç masa, kaç ekran, yazıcı nerede, telefonlar nerede şarj olacak? Bunlar belli olmadan priz yeri seçmem. Sonradan çekilen uzatma kablosu hem görüntüyü hem güvenliği bozar.",
       "Işığı yalnızca tavandan düşünmem. Ekrandaki yansımaya, toplantı masasında yüzlere düşen ışığa ve gün ışığının gün içinde nasıl değiştiğine bakarım. Cam bölme ışığı taşır; ses mahremiyeti gerekiyorsa malzemesini ve detayını ona göre seçeriz.",
@@ -385,8 +604,8 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Mağaza müşteri akışı",
     metin: [
       "Güzel bir raf tek başına yetmez. Müşteriniz kapıdan girince önce yönünü bulmalı, sonra ürünleri karşılaştırmalı, yardım gerektiğinde ekibinize ulaşabilmeli. Vitrinde başlayan bu yolun kesintisiz sürmesini isterim.",
-      "Alsancak’taki Homer Optik’te taş doku, sütunlar ve organik nişler mekânın karakterini kurdu. Ama gözlüklerin rahat görülecek yükseklikte ve kategorilere ayrılmış durması da en az onun kadar önemliydi. Nişleri süs olsun diye değil, ürünü öne çıkarsın diye kullandık.",
-      "Ürün çeşidi arttıkça kategoriler daha net görünmeli. Eczane tasarımımızda rafları girişten okunacak şekilde yerleştirdik, slot sistemiyle yeniden ayarlanabilir yaptık. Müşteri aradığını kolayca bulsun istedik. Bu proje 3D çizim aşamasında.",
+      "Alsancak’taki [Homer Optik](/projeler/homer-optik)’te taş doku, sütunlar ve organik nişler mekânın karakterini kurdu. Ama gözlüklerin rahat görülecek yükseklikte ve kategorilere ayrılmış durması da en az onun kadar önemliydi. Nişleri süs olsun diye değil, ürünü öne çıkarsın diye kullandık.",
+      "Ürün çeşidi arttıkça kategoriler daha net görünmeli. [Eczane tasarımımızda](/projeler/eczane) rafları girişten okunacak şekilde yerleştirdik, slot sistemiyle yeniden ayarlanabilir yaptık. Müşteri aradığını kolayca bulsun istedik. Bu proje 3D çizim aşamasında.",
       "Kasa, stok, paketleme ve iade çoğu zaman en son akla gelir. Oysa ekibiniz gün boyu en çok orada yürür. Satış alanını büyütürken burayı unutursak yoğun saatte hem ekip hem müşteri sıkışır.",
       "Işık ürünün rengini değiştirmemeli, vitrinde yansıma yapmamalı. Ayna, ekran ve parlak ambalaj ışığın açısını doğrudan etkiler. Bu yüzden aydınlatmayı raflar takılmadan önce planlarım.",
       "Yeni bir mağaza açıyor ya da mevcudu yeniliyorsanız bana ürün gruplarınızı, stoğunuzu ve satış ritminizi anlatın. Ben bunları yerleşim planına, mobilyaya, ışığa ve uygulama sırasına dönüştürürüm.",
@@ -405,9 +624,9 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Restoran açılış tasarımı",
     metin: [
       "Restoran tasarlamak masaları güzel dizmek değildir. Misafirin girişten masaya, ekibin mutfaktan salona, kirli bulaşığın geri dönüşe giden yolları birbirine çarpmamalı. Konsepti bu akışın üzerine kurarım.",
-      "402 Pizza’da markanın enerjisini tek bir kırmızı harekette topladık. Renkten malzemeye, aydınlatmadan en küçük detaya kadar her kararı bu enerjiyi destekleyecek şekilde kurguladık. Konsept, uygulama projesi, anahtar teslim uygulama ve saha kontrolü bizdeydi. Şube üç haftada açılışa hazırdı; bu süre mekânın durumuna bağlıdır.",
-      "Simge Restoran’ın fasıl katında yeni bir kimlik yaratmamız gerekmiyordu, zaten sevilen bir mekândı. Taş duvarı koruduk, karşısına koyu lambri ve ışıklı şişe rafları getirdik. Mekân yenilendi ama tanınan tarafını kaybetmedi.",
-      "Açık mutfak, işin sahneye çıktığı yerdir. Pop’n Sushi’de açık mutfağı merkeze aldık, uzun ahşap tezgâhlarla oturma yerleri kurduk. Açık mutfak istiyorsanız temizlik, servis hızı, koku ve ışık da tasarımın parçası olur.",
+      "[402 Pizza](/projeler/402-pizza)’da markanın enerjisini tek bir kırmızı harekette topladık. Renkten malzemeye, aydınlatmadan en küçük detaya kadar her kararı bu enerjiyi destekleyecek şekilde kurguladık. Konsept, uygulama projesi, anahtar teslim uygulama ve saha kontrolü bizdeydi. Şube üç haftada açılışa hazırdı; bu süre mekânın durumuna bağlıdır.",
+      "[Simge Restoran](/projeler/simge-restoran)’ın fasıl katında yeni bir kimlik yaratmamız gerekmiyordu, zaten sevilen bir mekândı. Taş duvarı koruduk, karşısına koyu lambri ve ışıklı şişe rafları getirdik. Mekân yenilendi ama tanınan tarafını kaybetmedi.",
+      "Açık mutfak, işin sahneye çıktığı yerdir. [Pop’n Sushi](/projeler/sushi-restorani)’de açık mutfağı merkeze aldık, uzun ahşap tezgâhlarla oturma yerleri kurduk. Açık mutfak istiyorsanız temizlik, servis hızı, koku ve ışık da tasarımın parçası olur.",
       "Açılış tarihiniz sabitse sıraya çok dikkat ederim: söküm, altyapı, zemin, tavan, sabit mobilya, ekipman, son montaj. Özel üretim parçaların kararı gecikirse bütün takvim kayar.",
       "İlk görüşmede bana menünüzü, servis biçiminizi, mutfak ekipmanınızı, kaç kişi ağırlamak istediğinizi ve açılış tarihinizi anlatın. Ben bunları salona, malzemeye, ışığa ve uygulama planına dönüştürürüm.",
     ],
@@ -425,7 +644,7 @@ export const blogYazilari: BlogYazisi[] = [
     odak: "Klinik bekleme alanı tasarımı",
     metin: [
       "Kliniğe gelen kişinin aklı randevusundadır. Girince nereye gideceğini, nerede kayıt olacağını ve nerede bekleyeceğini hemen anlamak ister. Bekleme alanı tasarlarken koltuk seçmekten önce bu ilk birkaç dakikayı kolaylaştırmaya çalışırım.",
-      "Bornova’daki DentaNoya’da yuvarlak hatlı koltuklar, gizli ışık ve cam bölmelerle hastane koridorundan çok lobi hissi veren bir karşılama kurduk. İç mimari tasarımın yanında ruhsat projesini ve danışmanlığı da yürüttük.",
+      "Bornova’daki [DentaNoya](/projeler/dentanoya)’da yuvarlak hatlı koltuklar, gizli ışık ve cam bölmelerle hastane koridorundan çok lobi hissi veren bir karşılama kurduk. İç mimari tasarımın yanında ruhsat projesini ve danışmanlığı da yürüttük.",
       "Mahremiyet, her yeri kapatmak demek değildir. Kayıtta konuşulanlar bekleme alanına taşmasın, odalara geçiş anlaşılır olsun, cam gerektiğinde yarı saydam olsun isterim. Hangi çözümün doğru olduğunu kliniğinizin çalışma biçimi belirler.",
       "Temizlik ve dayanıklılığı en başta konuşurum. Oturma yüzeyleri, kapı kolları, banko ve zemin her gün çok yük taşır. Yüzeyi yalnızca renk kartelasına bakarak seçmem.",
       "Ruhsat ve kurum koşullarını dekorasyondan ayrı ele alırım. İç mimari görünüş, teknik ve idari gerekliliklerin yerine geçmez. Güncel koşulları başvuracağınız kurumdan doğrulamanızı isterim.",

@@ -30,6 +30,8 @@ export const referansProje: Partial<Record<(typeof referanslar)[number], string>
 
 export const categories = ["Konut", "Restoran", "Mağaza", "Klinik", "Ofis", "Davet salonu"] as const;
 export type Category = (typeof categories)[number];
+/** /projeler#... adresindeki tür adı. */
+export const turKimligi: Record<Category, string> = { Konut: "konut", Restoran: "restoran", "Mağaza": "magaza", Klinik: "klinik", Ofis: "ofis", "Davet salonu": "davet-salonu" };
 
 export type Gorsel = { src: string; w: number; h: number; alt: string; cizim?: boolean };
 
@@ -176,7 +178,7 @@ export const projects: Project[] = [
     kapsam: ["İç mimari tasarım", "Anahtar teslim uygulama"],
     tamKare: true,
     gorseller: [
-      g("projeler/bayrakli-konut/03-salon", 1600, 900, "Bayraklı konutta yeşil koltuk, mermer masa ve zebra desenli halı bulunan salon"),
+      g("projeler/bayrakli-konut/03-salon", 1600, 900, "İzmir iç mimar Büşra Taştan'ın tasarladığı Bayraklı konut salonu: yeşil koltuk, mermer masa ve zebra desenli halı"),
       g("projeler/bayrakli-konut/01-mutfak", 1086, 1448, "Bayraklı konutta krem mutfak dolapları, yeşil seramik ve pirinç kulplar"),
       g("projeler/bayrakli-konut/04-yatak-odasi", 1086, 1448, "Bayraklı konutta pembe tonlu aydınlatmalı nişli yatak odası"),
       g("projeler/bayrakli-konut/02-banyo-lavabo", 1086, 1448, "Bayraklı konutta yeşil seramikli banyo lavabo alanı"),
@@ -327,7 +329,7 @@ export const kalemler = ["Yerinde inceleme", "Yerleşim planı", "3D görseller"
 export const services = [
   { id: "proje", title: "İç mimari proje", text: "Mekânınızı yerinde inceler; yerleşim planını, 3D görselleri, teknik çizimleri ve malzeme listesini hazırlarım.", kime: "Uygulamayı kendi ustasıyla yapacaklara.", var: [1, 1, 1, 1, 1, 0, 0] },
   { id: "anahtar-teslim", title: "Anahtar teslim uygulama", text: "Tasarımı da uygulamayı da biz üstleniriz. Siz şantiyeyle uğraşmaz, mekânınızı bitmiş olarak teslim alırsınız.", kime: "Şantiyeyle uğraşmak istemeyenlere.", var: [1, 1, 1, 1, 1, 1, 1] },
-  { id: "kontrol", title: "Kontrolörlük", text: "Ustanız hazırsa sahaya gelir, işin projeye uygun ilerlediğini kontrol ederim.", kime: "Projesi ve ustası hazır olanlara.", var: [1, 0, 0, 0, 0, 0, 1] },
+  { id: "kontrol", title: "Kontrolörlük", text: "Ustanız hazırsa sahaya gelir; ölçüyü, malzemeyi ve iş sırasını projeyle karşılaştırır, sapmayı size bildiririm.", kime: "Projesi ve ustası hazır olanlara.", var: [1, 0, 0, 0, 0, 0, 1] },
   { id: "danismanlik", title: "Hızlı danışmanlık", text: "Küçük dokunuşlarla büyük fark yaratmak mümkün. Yerleşimi, mobilyayı, aydınlatmayı ve aksesuarları birlikte seçeriz.", kime: "Yeni evine taşınanlara.", var: [0, 1, 0, 0, 1, 0, 0] },
   { id: "uzaktan", title: "Uzaktan proje", text: "İzmir dışındaysanız tasarımı çevrim içi, adım adım birlikte yürütürüz.", kime: "Başka şehirde yaşayanlara.", var: [0, 1, 1, 1, 1, 0, 0] },
 ];
@@ -338,6 +340,8 @@ export const sorular = [
   { s: "İç mimarlık projesi için ilk görüşmeye ne getirmeliyim?", c: "Mekânın yaklaşık metrekaresi, fotoğrafları, varsa kat planı, hedef başlangıç tarihi ve beğendiğiniz örnekler ilk görüşme için yeter." },
   { s: "Uygulama başlamadan önce tasarımı görebilir miyim?", c: "Evet. Kapsama göre üç boyutlu görseller ve teknik çizimler hazırlarız. Malzeme, mobilya ve aydınlatma kararını uygulamadan önce birlikte netleştiririz." },
   { s: "tastandesign İzmir dışında da çalışıyor mu?", c: "Evet. İzmir dışındaki tasarım süreçlerini çevrim içi yürütüyoruz. Uygulama kapsamını ise projenin konumuna ve ihtiyacına göre birlikte konuşuruz." },
+  { s: "Teklif için hangi metrekareyi yazmalıyım?", c: "Net alanı biliyorsanız onu, bilmiyorsanız tapudaki brüt alanı yazın ve hangisi olduğunu belirtin. Kesin metrajı keşifte aldığım ölçüden çıkarırım." },
+  { s: "Uzaktan projede ölçüyü kim alır?", c: "Siz ya da güvendiğiniz bir usta alır. Hangi ölçüler gerektiğini ben söylerim, çizime başlamadan birlikte kontrol ederiz." },
   { s: "tastandesign ofisi nerede?", c: "Ofisimiz Folkart Towers A Kule, kat 28, Bayraklı, İzmir'de. İzmir iç mimarlık işlerinde keşfi yerinde yaparız." },
 ];
 
@@ -347,17 +351,26 @@ export const anaSorular = [
   { s: "İzmir iç mimarlık fiyatları neye göre belirlenir?", c: "Fiyatı metrekare, mekânın mevcut durumu, istenen hizmet ve malzeme seçimi belirler. Bu yüzden mekânınızı görmeden kesin fiyat söylemem. Kapsamı keşif ve ölçüden sonra yazarım." },
   { s: "Bir iç mimarlık projesi ne kadar sürer?", c: "Süre, kapsama ve mekânın durumuna göre değişir. Örneğin Üçyol'daki 402 Pizza'yı konseptten son dokunuşa üç haftada anahtar teslim tamamladık. Sizin takviminizi keşiften sonra birlikte konuşuruz." },
   { s: "İzmir'in hangi semtlerinde çalışıyorsunuz?", c: "Bitmiş işlerim Bayraklı, Bornova, Alsancak, Güzelyalı, Güzelbahçe ve Üçyol'da. İzmir'in diğer ilçelerindeki projelerde de keşfi yerinde yaparım." },
-  { s: "İzmir'de iç mimar seçerken nelere bakmalıyım?", c: "Bitmiş işlerin fotoğraflarına, kapsamın yazılı olup olmadığına, 3D görsel ile teknik çizimin birlikte verilip verilmediğine ve sahayı kimin takip edeceğine bakın. Bir de sizi gerçekten dinleyip dinlemediğine; eviniz mimarınıza değil, size benzemeli." },
+  { s: "İzmir iç mimar arayışında nelere bakmalıyım?", c: "Bitmiş işlerin fotoğraflarına, kapsamın yazılı olup olmadığına, 3D görsel ile teknik çizimin birlikte verilip verilmediğine ve sahayı kimin takip edeceğine bakın. Bir de sizi gerçekten dinleyip dinlemediğine; eviniz mimarınıza değil, size benzemeli." },
 ];
 
 export const steps = [
   { title: "Ön görüşme", text: "Önce sizi dinlerim: ihtiyaçlarınızı, beklentilerinizi, alışkanlıklarınızı ve bütçenizi.", not: "İhtiyaç analizi bu aşamada başlar." },
-  { title: "Keşif ve ölçü", text: "Mekânınıza gelir, mevcut durumunu inceler, ölçülerini alırım.", not: "Doğru ölçü, doğru tasarımın temelidir." },
+  { title: "Keşif ve ölçü", text: "Mekânınıza gelir; duvar, tavan, kapı, pencere ve tesisat noktalarının ölçüsünü alırım.", not: "Doğru ölçü, doğru tasarımın temelidir." },
   { title: "Konsept tasarım", text: "Renk, malzeme, mobilya ve ışıkla mekânınızın tasarım dilini kurarım.", not: "Mekânın kimliği bu aşamada şekillenir." },
   { title: "3D görselleştirme", text: "Mekânınızın bitmiş hâlini uygulamadan önce gerçekçi 3D görsellerle gösteririm.", not: "Kararı görerek verirsiniz." },
   { title: "Teknik proje ve detaylar", text: "Onayladığınız tasarıma göre plan, elektrik, tavan, mobilya ve uygulama detaylarını hazırlarım.", not: "Tasarımın uygulanabilir olması için teknik detaylar şarttır." },
   { title: "Uygulama ve kontrollük", text: "Uygulama boyunca sahayı takip eder, ustaları projeye göre yönlendiririm.", not: "Ne çizdiysek onun çıkmasını isterim." },
 ];
+
+/** Hizmetler sayfası: ölçüden teslime kadar işin nasıl izlendiği. Sıklık, süre ve garanti sözü içermez. */
+export const olcuVeTakip = [
+  { title: "Ölçü", text: "Duvarları, tavan yüksekliğini, kapı ve pencereleri, kolon ve kirişleri, su, gider ve elektrik noktalarını yerinde ölçerim. Kat planınız olsa da ölçüyü doğrularım.", yazi: "izmir-kesif-ve-olcu", bag: "Keşif ve ölçü rehberi" },
+  { title: "Metrekare ve metraj", text: "Yerleşimi net alana göre çizerim. Zemin, duvar ve tavanı metrekareyle, süpürgelik ve tezgâhı metreyle, kapı ve armatürü adetle hesaplarız.", yazi: "izmir-tadilat-metrekare-hesabi", bag: "Metrekare hesabı rehberi" },
+  { title: "Kapsam ve teklif", text: "Ne yapılacağını, hangi malzemeyle yapılacağını ve neyin hariç olduğunu keşiften sonra kalem kalem yazarım.", yazi: "izmir-tadilat-teklifi-karsilastirma", bag: "Teklif karşılaştırma rehberi" },
+  { title: "İş takibi", text: "İş sırasını ve siparişleri birlikte planlar, sahadaki işi çizimle karşılaştırırım. Duvar ya da zemin kapanmadan altındaki tesisata bakılır.", yazi: "izmir-tadilat-is-takibi", bag: "İş takibi rehberi" },
+  { title: "Değişiklik ve izin", text: "Yolda bir değişiklik gerekirse bedelini ve takvime etkisini iş yapılmadan konuşuruz. Duvar ya da ıslak hacim değişiyorsa izin durumuna önce bakılır.", yazi: "izmir-tadilat-izni", bag: "Tadilat izni rehberi" },
+] as const;
 
 /** Ana sayfadaki kısa süreç. Altı adımlı ayrıntısı hizmetler sayfasında. */
 export const kisaSurec = [

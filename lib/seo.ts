@@ -93,7 +93,7 @@ export function isletmeGrafi() {
   const kurumId = `${SITE}/#kurum`;
   const kisiId = `${SITE}/#busra`;
   const siteId = `${SITE}/#site`;
-  const sosyal = [isletme.instagram, isletme.facebook, isletme.linkedin].filter(Boolean);
+  const sosyal = [isletme.instagram, isletme.harita, isletme.facebook, isletme.linkedin].filter(Boolean);
   const adres = {
     "@type": "PostalAddress",
     streetAddress: isletme.sokak,
@@ -143,7 +143,7 @@ export function isletmeGrafi() {
         parentOrganization: { "@id": kurumId },
         address: adres,
         geo: { "@type": "GeoCoordinates", latitude: GEO.lat, longitude: GEO.lng },
-        hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(isletme.adres)}`,
+        hasMap: isletme.harita,
         areaServed: [
           { "@type": "City", name: "İzmir" },
           ...["Bayraklı", "Bornova", "Konak", "Güzelbahçe"].map((name) => ({ "@type": "AdministrativeArea", name, containedInPlace: { "@type": "City", name: "İzmir" } })),
@@ -172,7 +172,7 @@ export function isletmeGrafi() {
         knowsAbout: ["İzmir iç mimarlık", "İç mimari proje", "Anahtar teslim uygulama"],
         worksFor: { "@id": isletmeId },
         url: `${SITE}/hakkimizda`,
-        sameAs: sosyal,
+        sameAs: [isletme.instagram],
       },
     ],
   };
@@ -220,6 +220,9 @@ export function hizmetLd() {
   };
 }
 
+/** İlçe adının yanına ilini yazar; yazılan yer kendi başına anlaşılsın diye. */
+export const projeYeri = (yer: string) => yer === "Yalova" ? yer : `${yer}, ${yer === "Kuşadası" ? "Aydın" : "İzmir"}`;
+
 export function projeLd(p: Project) {
   return {
     "@context": "https://schema.org",
@@ -235,9 +238,13 @@ export function projeLd(p: Project) {
         description: p.summary,
         url: `${SITE}/projeler/${p.slug}`,
         image: p.gorseller.map((g) => bulut(g.src)),
-        creator: { "@id": `${SITE}/#isletme` },
+        inLanguage: "tr-TR",
+        creator: [{ "@id": `${SITE}/#busra` }, { "@id": `${SITE}/#isletme` }],
+        creativeWorkStatus: p.render ? "Tasarım aşaması" : "Tamamlandı",
+        genre: "İç mimarlık",
+        keywords: p.kapsam.join(", "),
         about: p.category,
-        ...(p.place ? { locationCreated: { "@type": "Place", name: p.place } } : {}),
+        ...(p.place ? { locationCreated: { "@type": "Place", name: projeYeri(p.place) } } : {}),
       },
     ],
   };

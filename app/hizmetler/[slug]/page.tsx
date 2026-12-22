@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { SayfaBas } from "@/components/SayfaBas";
+import { hizmetYazilari } from "@/lib/baglar";
 import { contact, projects } from "@/lib/content";
 import { hizmetSayfalari, hizmetSayfasi } from "@/lib/hizmet-sayfalari";
 import { SITE, kirinti, sayfaMeta, paylasimGorseli } from "@/lib/seo";
@@ -36,6 +37,7 @@ export default async function HizmetAcilis({ params }: Props) {
   const kapak = ornekler[0];
   const kapakGorsel = kapak && ((h.slug === "3d-gorsellestirme" && kapak.gorseller.find((g) => g.cizim)) || kapak.gorseller[0]);
   const path = `/hizmetler/${h.slug}`;
+  const yazilar = hizmetYazilari(h.slug, h.blog).slice(0, 6);
 
   return (
     <article className="sayfa hizmet-acilis" data-service-name={h.ad}>
@@ -76,7 +78,11 @@ export default async function HizmetAcilis({ params }: Props) {
         <div>{h.sorular.map((q) => <details key={q.s}><summary>{q.s}</summary><p>{q.c}</p></details>)}</div>
       </section>
 
-      <p className="hizmet-ilgili"><Link className="bag" href={`/blog/${h.blog}`}>Bu konuda rehber yazı</Link> <Link className="bag" href="/hizmetler">Bütün hizmetler</Link></p>
+      <section className="hizmet-yazi" aria-labelledby="hy">
+        <h2 id="hy">Bu konuda yazdıklarım</h2>
+        <ul className="ilgili">{yazilar.map((y) => <li key={y.slug}><Link href={`/blog/${y.slug}`}>{y.title}</Link></li>)}</ul>
+      </section>
+      <p className="hizmet-ilgili"><Link className="bag" href="/hizmetler#olcu">Ölçü ve iş takibi</Link> <Link className="bag" href="/hizmetler">Bütün hizmetler</Link></p>
       <p className="sayfa-son">
         <Link className="dugme" href="/iletisim" data-olcum="consultation_cta_click">Ücretsiz ön görüşme</Link>
         {" "}

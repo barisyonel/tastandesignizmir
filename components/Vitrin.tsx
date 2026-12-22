@@ -18,14 +18,12 @@ export function Vitrin() {
           const p = projects.find((x) => x.slug === slug)!, g = p.gorseller[kare];
           return (
             <li key={slug}>
-              <Link href={`/projeler/${slug}`} transitionTypes={["nav-forward"]}>
-                <ViewTransition name={`proje-${slug}`} share="morph" default="none"><span className="cerceve"><Image src={g.src} alt={g.alt} fill sizes={n === 0 ? "100vw" : "(max-width: 900px) 50vw, 25vw"} /></span></ViewTransition>
-                <span className="vitrin-yazi">
-                  <strong>{p.name}</strong>
-                  <span>{[p.category, p.place, p.alan && `${p.alan} m²`, p.sure].filter(Boolean).join(", ")}</span>
-                  <span>{p.kapsam.join(", ")}</span>
-                </span>
-              </Link>
+              <ViewTransition name={`proje-${slug}`} share="morph" default="none"><span className="cerceve"><Image src={g.src} alt={g.alt} fill sizes={n === 0 ? "100vw" : "(max-width: 900px) 50vw, 25vw"} /></span></ViewTransition>
+              <span className="vitrin-yazi">
+                <strong><Link href={`/projeler/${slug}`} transitionTypes={["nav-forward"]}>{p.name}</Link></strong>
+                <span>{[p.category, p.place, p.alan && `${p.alan} m²`, p.sure].filter(Boolean).join(", ")}</span>
+                <span>{p.kapsam.join(", ")}</span>
+              </span>
             </li>
           );
         })}

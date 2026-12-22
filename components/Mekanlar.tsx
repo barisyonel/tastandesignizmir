@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const buyuk = [
-  { ad: "Konut ve villa", yazi: "Eviniz bana değil, size benzesin isterim. Nasıl yaşadığınızı dinler; yerleşimi, mobilyayı ve ışığı ona göre kurarım.", href: "/hizmetler/villa-ic-mimarlik", bag: "Konut tasarımını inceleyin", src: "/img/projeler/bayrakli-konut/04-yatak-odasi.jpg", alt: "Bayraklı konutta ışıklı nişli yatak odası", proje: "Bayraklı konut" },
+  { ad: "Konut ve villa", yazi: "Eviniz bana değil, size benzesin isterim. Nasıl yaşadığınızı dinler; yerleşimi, mobilyayı ve ışığı ona göre kurarım.", href: "/hizmetler/ev-ic-mimarligi", bag: "Ev iç mimarlığını inceleyin", src: "/img/projeler/bayrakli-konut/04-yatak-odasi.jpg", alt: "Bayraklı konutta ışıklı nişli yatak odası", proje: "Bayraklı konut" },
   { ad: "Restoran ve kafe", yazi: "Bir mekân, lezzeti kadar hissettirdiği atmosferle de akılda kalır. Markanızın enerjisini renkten ışığa her detaya taşırım.", href: "/hizmetler/restoran-tasarimi", bag: "Restoran tasarımını inceleyin", src: "/img/projeler/pop-n-sushi/01-salon-genel.jpg", alt: "Pop’n Sushi salonu, açık mutfak ve duvar illüstrasyonu", proje: "Pop’n Sushi" },
   { ad: "Klinik ve poliklinik", yazi: "Hastanız kapıdan girdiğinde kendini rahat hissetsin isterim. Hijyeni ve işlevi, sıcak bir karşılamayla bir araya getiririm.", href: "/hizmetler/klinik-tasarimi", bag: "Klinik tasarımını inceleyin", src: "/img/projeler/dentanoya/09-giris-ve-karsilama.jpg", alt: "DentaNoya girişinde danışma bankosu ve ışıklı tavan", proje: "DentaNoya" },
 ];

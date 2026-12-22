@@ -13,8 +13,8 @@ import { anaSorular, kisaSurec, projects, reviews } from "@/lib/content";
 import { anaSayfaLd, sayfaMeta } from "@/lib/seo";
 
 export const metadata: Metadata = sayfaMeta({
-  title: "İzmir İç Mimarlık ve Anahtar Teslim Uygulama | tastandesign",
-  description: "İzmir iç mimarlık ofisi tastandesign: konut, ofis, restoran, mağaza ve klinik için iç mimari proje, 3D görselleştirme ve anahtar teslim uygulama. Bayraklı, İzmir.",
+  title: "İzmir İç Mimar ve İç Mimarlık Ofisi | tastandesign",
+  description: "İzmir iç mimar Büşra Taştan'ın iç mimarlık ofisi tastandesign: konut, ofis, restoran, mağaza ve klinik için proje, 3D çizim ve anahtar teslim uygulama.",
   path: "/",
   absolute: true,
   imageAlt: "Güzelbahçe stüdyoda taş duvar ve mermer zeminli yaşam alanı",
@@ -35,14 +35,14 @@ export default function Home() {
 
       <section className="tanitim" aria-labelledby="tn">
         <div>
-          <h2 id="tn">Merhaba</h2>
+          <h2 id="tn">İzmir iç mimar Büşra Taştan</h2>
           <figure>
             <span className="kare"><Image src="/img/bizden-kareler/05-dentanoya-teslim.jpg" alt="DentaNoya diş polikliniğinin teslim gününde karşılama bankosunun önünde iki kişi" fill sizes="(max-width: 900px) 100vw, 26vw" /></span>
             <figcaption>DentaNoya, teslim günü</figcaption>
           </figure>
         </div>
         <div>
-          <p className="tanitim-soz">Ben Büşra Taştan, iç mimarım. İzmir iç mimarlık ofisim tastandesign&apos;ı 2022&apos;de kurdum. Bence en güzel mekânlar, içinde yaşayanların imzasını taşır.</p>
+          <p className="tanitim-soz">Merhaba, ben Büşra Taştan. İzmir iç mimarlık ofisim tastandesign&apos;ı 2022&apos;de kurdum. Bence en güzel mekânlar, içinde yaşayanların imzasını taşır.</p>
           <p className="tanitim-ek">Konut, ofis, restoran, mağaza ve klinik tasarlıyorum. Her detayı sizin karakterinize, alışkanlıklarınıza ve isteklerinize göre şekillendiriyorum. İsterseniz ekibimle uygulamayı da üstleniyor, mekânınızı anahtar teslim veriyorum.</p>
           <dl className="kunye">
             <div><dt>Kurucu iç mimar</dt><dd>Büşra Taştan</dd></div>
@@ -93,7 +93,8 @@ export default function Home() {
 
       <section className="sorular ana-sorular" aria-labelledby="so">
         <h2 id="so">Merak ettikleriniz</h2>
-        <div>{anaSorular.map((q) => <details key={q.s}><summary>{q.s}</summary><p>{q.c}</p></details>)}</div>
+        <div>{anaSorular.map((q) => <details key={q.s}><summary>{q.s}</summary><p>{q.c}</p></details>)}
+          <Link className="bag" href="/blog/izmir-ic-mimar-secimi">İzmir iç mimar seçimi rehberim</Link></div>
       </section>
 
       <Instagram />

@@ -13,7 +13,7 @@ Kurucu iç mimar: Büşra Taştan.
 ## Hizmetler
 
 1. İç mimari proje. Yerinde inceleme, yerleşim planı, 3D görseller, teknik çizimler ve malzeme listesi. Uygulamayı kendi ustasıyla yapacaklar içindir.
-2. Anahtar teslim uygulama. Proje çizilir ve uygulanır. Mekân belirlenen sürede bitmiş teslim edilir.
+2. Anahtar teslim uygulama. Proje çizilir ve uygulanır. Konuşulan kapsam bitince mekân teslim edilir.
 3. Kontrolörlük. Uygulamayı müşterinin ekibi yapıyorsa, işin projeye uygunluğu sahada kontrol edilir.
 4. Hızlı danışmanlık. Tadilat gerektirmeyen yeni evlerde yerleşim planı, mobilya, aydınlatma ve aksesuar seçimi. 3D görsel içermez.
 5. Uzaktan proje. İzmir dışındaysa tasarım süreci çevrim içi yürür.
@@ -59,7 +59,7 @@ Her yayımlanan işin detay sayfası vardır:
 
 Sitede 11 bitmiş iş fotoğrafla, 4 iş 3D çizim olarak durur. Bu sayı stüdyonun bütün kariyer işi değildir.
 
-İç mimar Büşra Taştan 2018'de mezun oldu. 2018–2022 arasında mimarlık ve inşaat ofislerinde çalıştı. Kapsam keşiften sonra yazılır. Mekân görülmeden kesin süre veya fiyat söylenmez. Yayımlanmış bir basın kaydı bu dosyada yer almaz.
+İç mimar Büşra Taştan 2018'de mezun oldu. 2018–2022 arasında mimarlık ve inşaat ofislerinde çalıştı. Kapsam keşiften sonra yazılır. Mekân görülmeden kesin süre veya fiyat söylenmez.
 
 ## Sık sorulanlar
 
@@ -99,6 +99,7 @@ Yaklaşık metrekare, birkaç fotoğraf ve varsa kat planı.
 - https://www.tastandesign.com/projeler
 - https://www.tastandesign.com/hizmetler
 - https://www.tastandesign.com/hizmetler/anahtar-teslim-tadilat
+- https://www.tastandesign.com/hizmetler/ev-ic-mimarligi
 - https://www.tastandesign.com/hizmetler/villa-ic-mimarlik
 - https://www.tastandesign.com/hizmetler/restoran-tasarimi
 - https://www.tastandesign.com/hizmetler/klinik-tasarimi

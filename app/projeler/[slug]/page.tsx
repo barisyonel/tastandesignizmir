@@ -7,8 +7,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { SayfaOlayi } from "@/components/SayfaOlayi";
 import { Yol } from "@/components/Yol";
 import { bulutAdresi, bulutVideo } from "@/lib/bulut";
+import { projeHizmeti } from "@/lib/baglar";
 import { projects } from "@/lib/content";
-import { projeGorsel, projeLd, sayfaMeta } from "@/lib/seo";
+import { projeGorsel, projeLd, sayfaMeta, projeYeri } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,6 +36,7 @@ export default async function ProjeSayfasi({ params }: Props) {
   if (i < 0) notFound();
   const p = projects[i], onceki = projects[(i - 1 + projects.length) % projects.length], sonraki = projects[(i + 1) % projects.length];
   const [kapak, ...galeri] = p.gorseller;
+  const hizmet = projeHizmeti(p);
   return (
     <article className={`proje${p.tamKare ? " proje-tam" : ""}`} data-project-name={p.name} data-service-name={p.category}>
       <SayfaOlayi ad="project_view" project_name={p.name} service_name={p.category} />
@@ -61,8 +63,10 @@ export default async function ProjeSayfasi({ params }: Props) {
         <dl>
           <dt>Durum</dt><dd>{p.render ? "Tasarım aşaması, 3D çizim" : "Bitmiş iş"}</dd>
           <dt>Tür</dt><dd>{p.category}</dd>
-          {p.place && <><dt>Yer</dt><dd>{p.place}</dd></>}
+          {p.place && <><dt>Yer</dt><dd>{projeYeri(p.place)}</dd></>}
+          <dt>İç mimar</dt><dd><Link href="/hakkimizda">Büşra Taştan</Link></dd>
           <dt>Yaptıklarımız</dt><dd>{p.kapsam.map((k) => <span key={k}>{k}</span>)}</dd>
+          {hizmet && <><dt>İlgili hizmet</dt><dd><Link href={`/hizmetler/${hizmet.slug}`}>{hizmet.ad}</Link></dd></>}
           <dt>Süreç</dt><dd><Link href="/hizmetler#sr">Altı adımı görün</Link></dd>
           <dt>Önceki</dt><dd><Link href={`/projeler/${onceki.slug}`} transitionTypes={["nav-back"]}>{onceki.name}</Link></dd>
         </dl>

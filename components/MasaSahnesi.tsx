@@ -3,6 +3,9 @@ import { getImageProps } from "next/image";
 import { bulutAdresi } from "@/lib/bulut";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+/** Yatay sahne ekran boyuna göre büyür, iki yandan kırpılır; bu yüzden görsel ekrandan geniş olabilir. */
+const GENIS = "max(100vw, 200vh)";
+
 type SahneBilgi = { ad: string; src: string; alt: string };
 
 /** Sahnelerin masa ve sandalyeleri birebir aynıdır (araclar/masa-uret.mjs); geçişte yalnızca tablanın taşı değişir. */
@@ -50,14 +53,14 @@ function Kaydir({ kok, kaydir, ...ozellik }: { kok: React.RefObject<HTMLDivEleme
   );
 }
 
-/** Telefonda dikey, geniş ekranda yatay sahne; tarayıcı yalnızca birini indirir. */
+/** Telefonda dikey, geniş ekranda yatay sahne; tarayıcı yalnızca birini indirir. Zeminin üst kısmı başlık için boştur (araclar/masa-giris.mjs). */
 function Sahne({ s, ilk }: { s: SahneBilgi; ilk: boolean }) {
   const ortak = { alt: s.alt, fill: true, loading: "eager" as const, fetchPriority: ilk ? ("high" as const) : undefined };
-  const { props: { srcSet: dik } } = getImageProps({ ...ortak, src: s.src.replace("masa/", "masa/dik-"), sizes: "100vw" });
-  const { props } = getImageProps({ ...ortak, src: s.src.replace("masa/", "masa/genis-"), sizes: "100vw" });
+  const { props: { srcSet: dik } } = getImageProps({ ...ortak, src: s.src.replace("masa/", "masa/giris-dik-"), sizes: "100vw" });
+  const { props } = getImageProps({ ...ortak, src: s.src.replace("masa/", "masa/giris-"), sizes: GENIS });
   return (
     <picture>
-      <source media="(max-width: 900px)" srcSet={dik} sizes="100vw" />
+      <source media="(max-width: 600px)" srcSet={dik} sizes="100vw" />
       <img {...props} alt={s.alt} decoding={ilk ? "sync" : "async"} />
     </picture>
   );
