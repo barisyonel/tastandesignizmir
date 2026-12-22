@@ -1,0 +1,10 @@
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { SayfaBas } from "@/components/SayfaBas";
+import { kirinti, sayfaMeta } from "@/lib/seo";
+
+export const metadata: Metadata = sayfaMeta({ title: "Çerez politikası", description: "tastandesign web sitesinde kullanılan çerezler ve yerel depolama hakkında bilgi.", path: "/cerezler" });
+
+export default function Cerezler() {
+  return <div className="sayfa duz"><SayfaBas yol={[{ ad: "Ana sayfa", href: "/" }, { ad: "Kurumsal", href: "/kurumsal" }, { ad: "Çerez politikası" }]} baslik="Çerez politikası"><p>Son güncelleme: 19 Aralık 2026</p></SayfaBas><h2>Çerez kullanımı</h2><p>tastandesign web sitesi, temel sayfa işlevleri için zorunlu çerez kullanmaz. Analiz çerezi tercihiniz, sonraki ziyaretinizde yeniden sorulmaması için tarayıcınızın yerel depolama alanında tutulur.</p><h2>İsteğe bağlı analiz</h2><p>Google Tag Manager veya Google Analytics kimliği tanımlandığında, site trafiğini anlamak için isteğe bağlı analiz çerezleri kullanılabilir. Bu araçlar yalnızca çerez tercihinde kabul etmenizden sonra yüklenir. Reddetmeniz halinde analiz betikleri çalışmaz. Kimlik tanımlı değilse analiz aracı yüklenmez.</p><h2>Üçüncü taraf hizmetleri</h2><p>Görsellerin bir bölümü Cloudinary üzerinden sunulur. Instagram içeriklerine tıkladığınızda veya Instagram kaynaklı medya yüklendiğinde, ilgili platform kendi çerez ve gizlilik kurallarını uygulayabilir. Bu hizmetlerin çerez politikalarını kendi sitelerinden inceleyebilirsiniz.</p><h2>Tercihlerinizi yönetme</h2><p>Tarayıcı ayarlarınızdan çerezleri ve site verilerini silebilir ya da engelleyebilirsiniz. Yerel depolamayı silmeniz, görünüm tercihinizi ve analiz onayınızı sıfırlar.</p><h2>İletişim</h2><p>Çerezler veya kişisel verilerle ilgili sorularınız için busra@tastandesign.com üzerinden bizimle iletişime geçebilirsiniz.</p><JsonLd data={{ "@context": "https://schema.org", ...kirinti([{ ad: "Ana sayfa", path: "/" }, { ad: "Kurumsal", path: "/kurumsal" }, { ad: "Çerez politikası", path: "/cerezler" }]) }} /></div>;
+}

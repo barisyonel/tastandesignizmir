@@ -1,0 +1,9 @@
+# tastandesign — İzmir iç mimarlık
+# AI crawlers may read public pages for search, answers and training.
+
+User-Agent: *
+Allow: /
+
+Contact: busra@tastandesign.com
+Sitemap: https://www.tastandesign.com/sitemap.xml
+LLMs: https://www.tastandesign.com/llms.txt
